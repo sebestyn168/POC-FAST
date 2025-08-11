@@ -24,6 +24,7 @@ app.UseAntiforgery();
 
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
-    .AddInteractiveServerRenderMode();
+   .AddAdditionalAssemblies(FAST.POC.Views.AssemblyMarker.Assembly)
+   .AddInteractiveServerRenderMode();
 
 app.Run();
