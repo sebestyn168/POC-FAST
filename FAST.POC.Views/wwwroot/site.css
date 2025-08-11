@@ -1,4 +1,7 @@
 /*@import '_content/Microsoft.FluentUI.AspNetCore.Components/css/reboot.css';*/
+:root {
+    --default-spacing: calc(var(--design-unit) * 2px + 2px);
+}
 
 body {
     --body-font: "Segoe UI Variable", "Segoe UI", sans-serif;
@@ -189,3 +192,13 @@ code {
         right: unset;
     }
 }
+
+.header .header-gutters {
+    margin-left: 0.5rem !important;
+    gap: var(--default-spacing);
+}
+
+#main-menu-expander {
+    display: none;
+}
+
