@@ -1,18 +1,28 @@
-﻿@inherits LayoutComponentBase
+﻿@using Microsoft.FluentUI.AspNetCore.Components.DesignTokens
 
-<FluentDesignTheme @bind-Mode="@Mode" StorageName="theme" />
+@inherits LayoutComponentBase
+@inject AccentBaseColor AccentBaseColor
+
+<FluentMenuProvider />
+<FluentDesignTheme Mode=@(Mode)
+                   OfficeColor=@(OfficeColor)
+                   StorageName="theme" />
 
 <FluentLayout>
     <FluentHeader>
-        <FluentIcon
-            Value="@(new Icons.Regular.Size20.Navigation())" 
-            Color="Color.Fill" 
-            onclick=@(() => Expanded = !Expanded) />
+        <FluentIcon Value="@(new Icons.Regular.Size20.Navigation())" 
+                    Color="Color.Fill" 
+                    onclick=@(() => Expanded = !Expanded) />
         <div>FAST.POC</div>
-        <FluentIcon Value="@(Mode == DesignThemeModes.Light ? (Icon)new Icons.Regular.Size20.WeatherSunny() : (Icon)new Icons.Regular.Size20.WeatherMoon())"
-                    Color="Color.Fill"
-                    onclick=@(ChangeMode)
-                    Class="position-absolute right-0"/>
+        <div class="position-absolute right-0" style="display:flex; flex-direction: row; gap:var(--default-spacing)">
+            <FluentMenuButton Text="Theme"
+                              Items="@Colors"
+                              OnMenuChanged="OnThemeChanged">
+            </FluentMenuButton>
+            <FluentIcon Value="@(Mode == DesignThemeModes.Light ? (Icon)new Icons.Regular.Size20.WeatherSunny() : (Icon)new Icons.Regular.Size20.WeatherMoon())"
+                        Color="Color.Fill"
+                        onclick=@(OnModeChanged) />
+        </div>
     </FluentHeader>
     <FluentStack Class="main" Orientation="Orientation.Horizontal" Width="100%">
         <NavMenu Expanded="Expanded" />
@@ -36,13 +46,40 @@
 </div>
 
 @code {
+    // private FluentMenuButton menubutton;
+
     private bool Expanded { get; set; } = true;
     private DesignThemeModes Mode { get; set; } = DesignThemeModes.Dark;
+    private OfficeColor OfficeColor { get; set; } = OfficeColor.Windows;
 
-    private void ChangeMode()
+    private void OnModeChanged()
     {
         Mode = Mode == DesignThemeModes.Dark
             ? DesignThemeModes.Light
             : DesignThemeModes.Dark;
+    }
+
+    private Dictionary<string, string> Colors = new()
+    {
+        {"0078D4","Windows"},
+        {"D83B01","Office"},
+        {"464EB8","Teams"},
+        {"F2C811","Power BI"},
+        {"742774","Power Apps"},
+    };
+
+    private async Task OnThemeChanged(MenuChangeEventArgs args)
+    {
+        OfficeColor = args.Value switch
+        {
+            "Windows" => OfficeColor.Windows,
+            "Office" => OfficeColor.Office,
+            "Teams" => OfficeColor.Teams,
+            "Power BI" => OfficeColor.PowerBI,
+            "Power Apps" => OfficeColor.PowerApps,
+        };
+        
+        // var swatch = $"#{args.Id}".ToSwatch();
+        // await AccentBaseColor.SetValueFor(menubutton.Button!.Element, swatch);
     }
 }
