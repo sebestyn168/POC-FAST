@@ -1,5 +1,5 @@
 <Solution>
   <Folder Name="/Clients/">
-    <Project Path="Clients/Client.Server/FAST.POC.Client.Server.csproj" />
+    <Project Path="Client.Server/FAST.POC.Client.Server.csproj" />
   </Folder>
 </Solution>
