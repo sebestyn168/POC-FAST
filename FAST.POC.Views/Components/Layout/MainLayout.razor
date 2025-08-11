@@ -1,5 +1,7 @@
 ﻿@inherits LayoutComponentBase
 
+<FluentDesignTheme @bind-Mode="@Mode" StorageName="theme" />
+
 <FluentLayout>
     <FluentHeader>
         <FluentIcon
@@ -7,6 +9,10 @@
             Color="Color.Fill" 
             onclick=@(() => Expanded = !Expanded) />
         <div>FAST.POC</div>
+        <FluentIcon Value="@(Mode == DesignThemeModes.Light ? (Icon)new Icons.Regular.Size20.WeatherSunny() : (Icon)new Icons.Regular.Size20.WeatherMoon())"
+                    Color="Color.Fill"
+                    onclick=@(ChangeMode)
+                    Class="position-absolute right-0"/>
     </FluentHeader>
     <FluentStack Class="main" Orientation="Orientation.Horizontal" Width="100%">
         <NavMenu Expanded="Expanded" />
@@ -31,4 +37,12 @@
 
 @code {
     private bool Expanded { get; set; } = true;
+    private DesignThemeModes Mode { get; set; } = DesignThemeModes.Dark;
+
+    private void ChangeMode()
+    {
+        Mode = Mode == DesignThemeModes.Dark
+            ? DesignThemeModes.Light
+            : DesignThemeModes.Dark;
+    }
 }
