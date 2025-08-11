@@ -1,5 +1,5 @@
 using Microsoft.FluentUI.AspNetCore.Components;
-using FAST.POC.Components;
+using FAST.POC.Client.Server.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
