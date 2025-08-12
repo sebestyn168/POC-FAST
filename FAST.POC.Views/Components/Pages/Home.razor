@@ -4,4 +4,38 @@
 
 <h1>Hello, world!</h1>
 
-Welcome to your new Fluent Blazor app.
+<FluentGrid AdaptiveRendering="true">
+    <FluentGridItem xs="12" sm="6" xl="3">
+        <FluentStack VerticalAlignment="VerticalAlignment.Center">
+            <FluentLabel Weight="@FontWeight.Bolder"
+                         Color="@Color.Neutral"
+                         Style="width:8rem; text-align:right;">
+                Nom :
+            </FluentLabel>
+            <FluentTextField Placeholder="Saisir votre nom"
+                             @bind-Value=Name
+                             Immediate=true
+                             ImmediateDelay="500"
+                             style="width: 100%;" />
+        </FluentStack>
+    </FluentGridItem>
+
+    <FluentGridItem xs="12" sm="6" xl="3">
+        <FluentStack VerticalAlignment="VerticalAlignment.Center">
+            <FluentLabel Weight="@FontWeight.Bolder"
+                         Color="@Color.Neutral"
+                         Style="width:8rem; text-align:right;">
+                Nom :
+            </FluentLabel>
+            <FluentTextField Placeholder="Saisir votre nom"
+                             @bind-Value=Name
+                             Immediate=true
+                             ImmediateDelay="500"
+                             style="width: 100%;" />
+        </FluentStack>
+    </FluentGridItem>
+</FluentGrid>
+
+@code {
+    private string? Name { get; set; }
+}
