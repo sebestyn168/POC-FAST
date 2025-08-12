@@ -21,6 +21,12 @@
                            IconColor="Color.Accent">
                 Weather
             </FluentNavLink>
+            @if(!Expanded)
+            {
+                <FluentTooltip Anchor="NavMenuHome" HideTooltipOnCursorLeave="true" Position=TooltipPosition.End Delay=100>Home</FluentTooltip>
+                <FluentTooltip Anchor="NavMenuCounter" HideTooltipOnCursorLeave="true" Position=TooltipPosition.End Delay=100>Counter</FluentTooltip>
+                <FluentTooltip Anchor="NavMenuWeather" HideTooltipOnCursorLeave="true" Position=TooltipPosition.End Delay=100>Weather</FluentTooltip>
+            }
         </FluentNavMenu>
     </nav>
 </div>
