@@ -5,24 +5,51 @@
 
 <FluentMenuProvider />
 <FluentTooltipProvider />
-<FluentDesignTheme Mode=@(Mode)
+<FluentDesignTheme OfficeColorChanged="OnOfficeColorChanged"
+                   Mode=@(Mode)
                    OfficeColor=@(OfficeColor)
                    StorageName="theme" />
 
 <FluentLayout>
     <FluentHeader>
-        <FluentIcon Value="@(new Icons.Regular.Size20.Navigation())" 
-                    Color="Color.Fill" 
+        <FluentIcon Value="@(new Icons.Regular.Size20.Navigation())"
+                    Color="Color.Fill"
                     onclick=@(() => Expanded = !Expanded) />
         <div>FAST.POC</div>
         <div class="header-right-butttons-group">
-            <FluentMenuButton Text="Theme"
-                              Items="@Colors"
-                              OnMenuChanged="OnThemeChanged">
-            </FluentMenuButton>
+            <FluentIcon Value="@(new Icons.Regular.Size20.Color())"
+                        Color="Color.Fill"
+                        Id="ThemeMenuButton"
+                        @onclick="@(() => ThemeMenuExpanded = !ThemeMenuExpanded)" />
+            <FluentTooltip Anchor="ThemeMenuButton" HideTooltipOnCursorLeave="true" Position=TooltipPosition.Start Delay=100>Thème</FluentTooltip>
+            <FluentMenu Anchor="ThemeMenuButton" @bind-Open="ThemeMenuExpanded" Class="">
+                @foreach (var color in OfficeColors)
+                {
+                    <FluentMenuItem Onclick=@(() => ChangeTheme(color.Key))>
+                        <span slot="start">
+                            <FluentIcon Value="@(new Icons.Regular.Size24.ClipboardPaste())"
+                                        Class=@($"office-color-{color.Value.ToLower().Replace(" ", "-")}")
+                                        Slot="start" />
+                        </span>
+                        @color.Value
+                        @if (color.Key == OfficeColor)
+
+                        {
+
+                            <span slot="end" class="align-middle">
+                                <FluentIcon Value="@(new Icons.Regular.Size16.Star())"
+                                            Class="align-middle"
+                                            Slot="end" />
+                            </span>
+                        }
+                    </FluentMenuItem>
+                }
+            </FluentMenu>
             <FluentIcon Value="@(Mode == DesignThemeModes.Light ? (Icon)new Icons.Regular.Size20.WeatherSunny() : (Icon)new Icons.Regular.Size20.WeatherMoon())"
                         Color="Color.Fill"
+                        Id="ModeButton"
                         onclick=@(OnModeChanged) />
+            <FluentTooltip Anchor="ModeButton" HideTooltipOnCursorLeave="true" Position=TooltipPosition.Start Delay=100>Mode</FluentTooltip>
         </div>
     </FluentHeader>
     <FluentStack Class="main" Orientation="Orientation.Horizontal" Width="100%">
@@ -47,11 +74,10 @@
 </div>
 
 @code {
-    // private FluentMenuButton menubutton;
-
     private bool Expanded { get; set; } = true;
+    private bool ThemeMenuExpanded { get; set; } = false;
     private DesignThemeModes Mode { get; set; } = DesignThemeModes.Dark;
-    private OfficeColor OfficeColor { get; set; } = OfficeColor.Windows;
+    private OfficeColor OfficeColor { get; set; }
 
     private void OnModeChanged()
     {
@@ -60,27 +86,35 @@
             : DesignThemeModes.Dark;
     }
 
-    private Dictionary<string, string> Colors = new()
+    private Dictionary<OfficeColor, string  > OfficeColors = new()
     {
-        {"0078D4","Windows"},
-        {"D83B01","Office"},
-        {"464EB8","Teams"},
-        {"F2C811","Power BI"},
-        {"742774","Power Apps"},
+        {OfficeColor.Windows, "Windows"},
+        {OfficeColor.Office, "Office"},
+        {OfficeColor.Teams, "Teams"},
+        {OfficeColor.PowerBI, "Power BI"},
+        {OfficeColor.PowerApps, "Power Apps"},
     };
 
-    private async Task OnThemeChanged(MenuChangeEventArgs args)
+    private async Task OnOfficeColorChanged(OfficeColor? color)
     {
-        OfficeColor = args.Value switch
-        {
-            "Windows" => OfficeColor.Windows,
-            "Office" => OfficeColor.Office,
-            "Teams" => OfficeColor.Teams,
-            "Power BI" => OfficeColor.PowerBI,
-            "Power Apps" => OfficeColor.PowerApps,
-        };
-        
+        await Task.Yield();
+        OfficeColor = color ?? OfficeColor.Windows;
+
+        // OfficeColor = args.Value switch
+        // {
+        //     "Windows" => OfficeColor.Windows,
+        //     "Office" => OfficeColor.Office,
+        //     "Teams" => OfficeColor.Teams,
+        //     "Power BI" => OfficeColor.PowerBI,
+        //     "Power Apps" => OfficeColor.PowerApps,
+        // };
+
         // var swatch = $"#{args.Id}".ToSwatch();
         // await AccentBaseColor.SetValueFor(menubutton.Button!.Element, swatch);
+    }
+
+    private void ChangeTheme(OfficeColor color)
+    {
+        OfficeColor = color;
     }
 }

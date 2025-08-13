@@ -253,3 +253,28 @@ nav-menu.collapsed .fluent-nav-text {
             padding-bottom: 0 !important;
         }
 }
+
+.office-color-windows {
+    fill: #0078D4 !important;
+    color: #0078D4 !important;
+}
+
+.office-color-office {
+    fill: #D83B01 !important;
+    color: #D83B01 !important;
+}
+
+.office-color-teams {
+    fill: #464EB8 !important;
+    color: #464EB8 !important;
+}
+
+.office-color-power-bi {
+    fill: #F2C811 !important;
+    color: #F2C811 !important;
+}
+
+.office-color-power-apps {
+    fill: #742774 !important;
+    color: #742774 !important;
+}
