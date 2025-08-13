@@ -3,6 +3,12 @@
     --unit: calc(var(--design-unit) * 2px + 2px);
     --half-unit: calc(var(--design-unit) * 1px + 2px);
     --menu-width: 250px;
+    --menu-width-mini: 50px;
+    --media-xs: 600px;
+    --media-xs: 960px;
+    --media-md: 1280px;
+    --media-lg: 1920px;
+    --media-xl: 2560px;
 }
 
 body {
@@ -212,21 +218,38 @@ code {
     gap: var(--unit);
 }
 
+
 .nav-menu {
+    overflow: auto;
+    width: var(--menu-width) !important;
     padding: var(--half-unit) !important;
-    transition: all 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out !important;
 }
 
-    .nav-menu.collapsed.fluent-nav-menu {
-        width: 50px !important;
-        min-width: 50px !important;
+    .nav-menu.collapsed {
+        width: var(--menu-width-mini) !important;
+        min-width: var(--menu-width-mini) !important;
     }
 
 .fluent-nav-text {
     transition: all 0.3s ease-in-out;
 }
 
-.collapsed .fluent-nav-text {
+nav-menu.collapsed .fluent-nav-text {
     display: block !important;
     opacity: 0;
+}
+
+@media (max-width: 600px) {
+    .nav-menu {
+        transition: all 0.3s ease-in-out !important;
+        height: calc(100vh -86px) !important;
+    }
+
+        .nav-menu.collapsed {
+            height: 0 !important;
+            min-height: 0 !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+        }
 }
