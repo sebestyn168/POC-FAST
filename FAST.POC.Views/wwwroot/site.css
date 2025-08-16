@@ -294,3 +294,8 @@ fluent-option {
     display: flex;
     flex-wrap: wrap;
 }
+
+.fluent-nav-item .active .positioning-region::before {
+    right: 0 !important;
+    height: calc(((var(--base-height-multiplier) + var(--density)) * var(--design-unit)) * 1px) !important;
+}
