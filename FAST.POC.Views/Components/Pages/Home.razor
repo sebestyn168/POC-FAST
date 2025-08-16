@@ -124,11 +124,11 @@
     </FluentGridItem>
     <FluentGridItem xs="12" sm="6" xl="3">
         <FluentStack VerticalAlignment="VerticalAlignment.Center">
-            Color="@Color.Neutral"
-            Style="width:8rem; min-width:8rem; text-align:right;">
-            Abonnement
-            </FluentLabel>
             <FluentLabel Weight="@FontWeight.Bolder"
+                         Color="@Color.Neutral"
+                         Style="width:8rem; min-width:8rem; text-align:right;">
+                Abonnement
+            </FluentLabel>
             <FluentSelect Items="SubscriptionPlans"
                           Disabled=@(!model.PremiumUser)
                           TOption="Option<FAST.POC.Models.SubscriptionPlans>"
@@ -136,6 +136,22 @@
                           OptionText=@(o => o.Text)
                           Appearance="Appearance.Filled"
                           style="width: 100%;" />
+        </FluentStack>
+    </FluentGridItem>
+
+    <FluentGridItem xs="12" sm="6" xl="3">
+        <FluentStack VerticalAlignment="VerticalAlignment.Center">
+            <FluentLabel Weight="@FontWeight.Bolder"
+                         Color="@Color.Neutral"
+                         Style="width:8rem; min-width:8rem; text-align:right;">
+                Légume préféré
+            </FluentLabel>
+            <FluentRadioGroup Name="numbers" @bind-Value=model.FavoriteVegetable Style="padding:0 calc(var(--design-unit) * 2.25px);">
+                @foreach (var vegetable in Vegetables)
+                {
+                    <FluentRadio Value="vegetable.Value">@vegetable.Text</FluentRadio>
+                }
+            </FluentRadioGroup>
         </FluentStack>
     </FluentGridItem>
 
@@ -151,7 +167,7 @@
         new Option<Fruits> { Value = FAST.POC.Models.Fruits.Orange, Text = "Orange", },
         new Option<Fruits> { Value = FAST.POC.Models.Fruits.Pamplemousse, Text = "Pamplemousse", },
     ];
-    
+
     private List<Option<Vegetables>> Vegetables =
     [
         new Option<Vegetables> { Value = FAST.POC.Models.Vegetables.Epinards, Text = "Epinards", },

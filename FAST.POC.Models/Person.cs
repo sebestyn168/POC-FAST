@@ -21,8 +21,8 @@
 
         public SubscriptionPlans SubscriptionPlan { get; set; } = SubscriptionPlans.Gratuit;
 
-        public List<Fruits> Fruits { get; set; } = [];
+        public List<Fruits> FavoriteFruits { get; set; } = [];
 
-        public List<Vegetables> Vegetables { get; set; } = [];
+        public Vegetables? FavoriteVegetable { get; set; }
     }
 }

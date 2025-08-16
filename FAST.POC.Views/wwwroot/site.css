@@ -278,3 +278,8 @@ nav-menu.collapsed .fluent-nav-text {
     fill: #742774 !important;
     color: #742774 !important;
 }
+
+fluent-option {
+    display: flex;
+    gap: .5rem;
+}
