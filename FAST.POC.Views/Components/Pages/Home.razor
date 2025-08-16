@@ -3,215 +3,232 @@
 
 <PageTitle>Home</PageTitle>
 
-<FluentGrid AdaptiveRendering="true">
-    <FluentGridItem xs="12" sm="6" xl="3">
-        <FluentStack VerticalAlignment="VerticalAlignment.Center">
-            <FluentLabel Weight="@FontWeight.Bolder"
-                         Color="@Color.Neutral"
-                         Style="width:8rem; min-width:8rem; text-align:right;">
-                Login
-            </FluentLabel>
-            <FluentTextField Placeholder="Saisir votre e-mail"
-                             @bind-Value=model.Lastname
-                             TextFieldType="TextFieldType.Email"
-                             Immediate=true
-                             ImmediateDelay="500"
-                             Appearance="FluentInputAppearance.Filled"
-                             style="width: 100%;">
-                <FluentIcon Value="@(new Icons.Regular.Size16.Mail())" Color="@Color.Neutral" Slot="end" />
-            </FluentTextField>
-        </FluentStack>
-    </FluentGridItem>
+<EditForm Model="@model" OnValidSubmit="@SubmitValidForm">
+    <FluentValidationValidator />
 
-    <FluentGridItem xs="12" sm="6" xl="3">
-        <FluentStack VerticalAlignment="VerticalAlignment.Center">
-            <FluentLabel Weight="@FontWeight.Bolder"
-                         Color="@Color.Neutral"
-                         Style="width:8rem; min-width:8rem; text-align:right;">
-                Mot de passe
-            </FluentLabel>
-            <FluentTextField Placeholder="Saisir votre mot de passe"
-                             @bind-Value=model.Password
-                             TextFieldType="TextFieldType.Password"
-                             Immediate=true
-                             ImmediateDelay="500"
-                             Appearance="FluentInputAppearance.Filled"
-                             style="width: 100%;">
-                <FluentIcon Value="@(new Icons.Regular.Size16.LockClosed())" Color="@Color.Neutral" Slot="end" />
-            </FluentTextField>
-        </FluentStack>
-    </FluentGridItem>
-
-    <FluentGridItem xs="12" sm="6" xl="3">
-        <FluentStack VerticalAlignment="VerticalAlignment.Center">
-            <FluentLabel Weight="@FontWeight.Bolder"
-                         Color="@Color.Neutral"
-                         Style="width:8rem; min-width:8rem; text-align:right;">
-                Prénom
-            </FluentLabel>
-            <FluentTextField Placeholder="Saisir votre prénom"
-                             @bind-Value=model.Firstname
-                             Immediate=true
-                             ImmediateDelay="500"
-                             Appearance="FluentInputAppearance.Filled"
-                             style="width: 100%;" />
-        </FluentStack>
-    </FluentGridItem>
-
-    <FluentGridItem xs="12" sm="6" xl="3">
-        <FluentStack VerticalAlignment="VerticalAlignment.Center">
-            <FluentLabel Weight="@FontWeight.Bolder"
-                         Color="@Color.Neutral"
-                         Style="width:8rem; min-width:8rem; text-align:right;">
-                Nom
-            </FluentLabel>
-            <FluentTextField Placeholder="Saisir votre nom de famille"
-                             @bind-Value=model.Lastname
-                             Immediate=true
-                             ImmediateDelay="500"
-                             Appearance="FluentInputAppearance.Filled"
-                             style="width: 100%;" />
-        </FluentStack>
-    </FluentGridItem>
-
-    <FluentGridItem xs="12" sm="6" xl="3">
-        <FluentStack VerticalAlignment="VerticalAlignment.Center">
-            <FluentLabel Weight="@FontWeight.Bolder"
-                         Color="@Color.Neutral"
-                         Style="width:8rem; min-width:8rem; text-align:right;">
-                Date de naissance
-            </FluentLabel>
-            <FluentDatePicker Placeholder="Saisir votre date de naissance"
-                              @bind-Value=model.BirthDate
-                              Immediate=true
-                              ImmediateDelay="500"
-                              Appearance="FluentInputAppearance.Filled"
-                              style="width: 100%;">
-                <FluentIcon Value="@(new Icons.Regular.Size16.FoodCake())" Color="@Color.Neutral" Slot="end" />
-            </FluentDatePicker>
-        </FluentStack>
-    </FluentGridItem>
-
-    <FluentGridItem xs="12" sm="6" xl="3">
-        <FluentStack VerticalAlignment="VerticalAlignment.Center">
-            <FluentLabel Weight="@FontWeight.Bolder"
-                         Color="@Color.Neutral"
-                         Style="width:8rem; min-width:8rem; text-align:right;">
-                Téléphone
-            </FluentLabel>
-            <FluentTextField Placeholder="Saisir votre numéro de téléphonr"
-                             @bind-Value=model.PhoneNumber
-                             TextFieldType="TextFieldType.Tel"
-                             Immediate=true
-                             ImmediateDelay="500"
-                             Appearance="FluentInputAppearance.Filled"
-                             style="width: 100%;">
-                <FluentIcon Value="@(new Icons.Regular.Size16.Phone())" Color="@Color.Neutral" Slot="end" />
-            </FluentTextField>
-        </FluentStack>
-    </FluentGridItem>
-
-    <FluentGridItem xs="12" sm="6" xl="3">
-        <FluentStack VerticalAlignment="VerticalAlignment.Center">
-            <FluentLabel Weight="@FontWeight.Bolder"
-                         Color="@Color.Neutral"
-                         Style="width:8rem; min-width:8rem; text-align:right;">
-                Premium
-            </FluentLabel>
-            <FluentSwitch @bind-Value=model.PremiumUser
-                          @bind-Value:after=OnPremiumUserChanged />
-        </FluentStack>
-    </FluentGridItem>
-    <FluentGridItem xs="12" sm="6" xl="3">
-        <FluentStack VerticalAlignment="VerticalAlignment.Center">
-            <FluentLabel Weight="@FontWeight.Bolder"
-                         Color="@Color.Neutral"
-                         Style="width:8rem; min-width:8rem; text-align:right;">
-                Abonnement
-            </FluentLabel>
-            <FluentSelect Items="SubscriptionPlans"
-                          Disabled=@(!model.PremiumUser)
-                          TOption="Option<FAST.POC.Models.SubscriptionPlans>"
-                          @bind-SelectedOption="SelectedSubscriptionPlan"
-                          OptionText=@(o => o.Text)
-                          Appearance="Appearance.Filled"
-                          style="width: 100%;" />
-        </FluentStack>
-    </FluentGridItem>
-
-    <FluentGridItem xs="12" sm="6" xl="3">
-        <FluentStack VerticalAlignment="VerticalAlignment.Center">
-            <FluentLabel Weight="@FontWeight.Bolder"
-                         Color="@Color.Neutral"
-                         Style="width:8rem; min-width:8rem; text-align:right;">
-                Légume préféré
-            </FluentLabel>
-            <FluentRadioGroup Class="fluent-field-group" @bind-Value=model.FavoriteVegetable>
-                @foreach (var vegetable in Vegetables)
-                {
-                    <FluentRadio Value="vegetable.Value">@vegetable.Text</FluentRadio>
-                }
-            </FluentRadioGroup>
-        </FluentStack>
-    </FluentGridItem>
-
-    <FluentGridItem xs="12" sm="6" xl="3">
-        <FluentStack VerticalAlignment="VerticalAlignment.Center">
-            <FluentLabel Weight="@FontWeight.Bolder"
-                         Color="@Color.Neutral"
-                         Style="width:8rem; min-width:8rem; text-align:right;">
-                Fruits préférés
-            </FluentLabel>
-            <FluentStack Class="fluent-field-group">
-                @foreach (var fruit in Fruits)
-                {
-                    <FluentCheckbox Value="@model.FavoriteFruits.Contains(fruit.Value)"
-                                    ValueChanged="() => OnFruitChanged(fruit.Value)"
-                                    Label="@fruit.Text" />
-                }
-            </FluentStack>
-        </FluentStack>
-    </FluentGridItem>
-
-    <FluentGridItem xs="12" sm="6" xl="3">
-        <FluentStack VerticalAlignment="VerticalAlignment.Center">
-            <FluentLabel Weight="@FontWeight.Bolder"
-                         Color="@Color.Neutral"
-                         Style="width:8rem; min-width:8rem; text-align:right;">
-                Température préférée
-            </FluentLabel>
-            <FluentStack Orientation="Orientation.Horizontal">
-                <FluentSlider @bind-Value=model.FavoriteTemperature
-                              Class="fluent-field"
-                              Min="0" Max="100" Step="5">
-                    <FluentSliderLabel Position="0">0&#8451;</FluentSliderLabel>
-                    <FluentSliderLabel Position="100">100&#8451;</FluentSliderLabel>
-                </FluentSlider>
+    <FluentGrid AdaptiveRendering="true">
+        <FluentGridItem xs="12" sm="6" xl="3">
+            <FluentStack VerticalAlignment="VerticalAlignment.Center">
                 <FluentLabel Weight="@FontWeight.Bolder"
                              Color="@Color.Neutral"
-                             Style="width:1.5rem; min-width:1.5rem; text-align:right;">
-                    @model.FavoriteTemperature
+                             Style="width:8rem; min-width:8rem; text-align:right;">
+                    Login
                 </FluentLabel>
-
+                <FluentTextField Placeholder="Saisir votre e-mail"
+                                 @bind-Value=model.Lastname
+                                 TextFieldType="TextFieldType.Email"
+                                 Immediate=true
+                                 ImmediateDelay="500"
+                                 Appearance="FluentInputAppearance.Filled"
+                                 style="width: 100%;">
+                    <FluentIcon Value="@(new Icons.Regular.Size16.Mail())" Color="@Color.Neutral" Slot="end" />
+                </FluentTextField>
             </FluentStack>
-        </FluentStack>
-    </FluentGridItem>
+        </FluentGridItem>
 
-    <FluentGridItem xs="12" sm="6" xl="3">
-        <FluentStack VerticalAlignment="VerticalAlignment.Center">
-            <FluentLabel Weight="@FontWeight.Bolder"
-                         Color="@Color.Neutral"
-                         Style="width:8rem; min-width:8rem; text-align:right;">
-                Evaluation client
-            </FluentLabel>
-            <FluentRating Max="5"
-                          Class="fluent-field-group"
-                          @bind-Value="@model.ClientEvaluation"
-                          AllowReset="true" />
-        </FluentStack>
-    </FluentGridItem>
+        <FluentGridItem xs="12" sm="6" xl="3">
+            <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                <FluentLabel Weight="@FontWeight.Bolder"
+                             Color="@Color.Neutral"
+                             Style="width:8rem; min-width:8rem; text-align:right;">
+                    Mot de passe
+                </FluentLabel>
+                <FluentTextField Placeholder="Saisir votre mot de passe"
+                                 @bind-Value=model.Password
+                                 TextFieldType="TextFieldType.Password"
+                                 Immediate=true
+                                 ImmediateDelay="500"
+                                 Appearance="FluentInputAppearance.Filled"
+                                 style="width: 100%;">
+                    <FluentIcon Value="@(new Icons.Regular.Size16.LockClosed())" Color="@Color.Neutral" Slot="end" />
+                </FluentTextField>
+            </FluentStack>
+        </FluentGridItem>
 
-</FluentGrid>
+        <FluentGridItem xs="12" sm="6" xl="3">
+            <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                <FluentLabel Weight="@FontWeight.Bolder"
+                             Color="@Color.Neutral"
+                             Style="width:8rem; min-width:8rem; text-align:right;">
+                    Prénom
+                </FluentLabel>
+                <FluentTextField Placeholder="Saisir votre prénom"
+                                 @bind-Value=model.Firstname
+                                 Immediate=true
+                                 ImmediateDelay="500"
+                                 Appearance="FluentInputAppearance.Filled"
+                                 style="width: 100%;" />
+            </FluentStack>
+            <FluentValidationMessage Class="ml-32 -mb-5" For="@(() => model.Firstname)" />
+        </FluentGridItem>
+
+        <FluentGridItem xs="12" sm="6" xl="3">
+            <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                <FluentLabel Weight="@FontWeight.Bolder"
+                             Color="@Color.Neutral"
+                             Style="width:8rem; min-width:8rem; text-align:right;">
+                    Nom
+                </FluentLabel>
+                <FluentTextField Placeholder="Saisir votre nom de famille"
+                                 @bind-Value=model.Lastname
+                                 Immediate=true
+                                 ImmediateDelay="500"
+                                 Appearance="FluentInputAppearance.Filled"
+                                 style="width: 100%;" />
+            </FluentStack>
+        </FluentGridItem>
+
+        <FluentGridItem xs="12" sm="6" xl="3">
+            <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                <FluentLabel Weight="@FontWeight.Bolder"
+                             Color="@Color.Neutral"
+                             Style="width:8rem; min-width:8rem; text-align:right;">
+                    Date de naissance
+                </FluentLabel>
+                <FluentDatePicker Placeholder="Saisir votre date de naissance"
+                                  @bind-Value=model.BirthDate
+                                  Immediate=true
+                                  ImmediateDelay="500"
+                                  Appearance="FluentInputAppearance.Filled"
+                                  style="width: 100%;">
+                    <FluentIcon Value="@(new Icons.Regular.Size16.FoodCake())" Color="@Color.Neutral" Slot="end" />
+                </FluentDatePicker>
+            </FluentStack>
+            <FluentValidationMessage Class="ml-32 -mb-5" For="@(() => model.BirthDate)" />
+        </FluentGridItem>
+
+        <FluentGridItem xs="12" sm="6" xl="3">
+            <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                <FluentLabel Weight="@FontWeight.Bolder"
+                             Color="@Color.Neutral"
+                             Style="width:8rem; min-width:8rem; text-align:right;">
+                    Téléphone
+                </FluentLabel>
+                <FluentStack Orientation="Orientation.Vertical">
+                    <FluentTextField Placeholder="Saisir votre numéro de téléphonr"
+                                     @bind-Value=model.PhoneNumber
+                                     TextFieldType="TextFieldType.Tel"
+                                     Immediate=true
+                                     ImmediateDelay="500"
+                                     Appearance="FluentInputAppearance.Filled"
+                                     style="width: 100%;">
+                        <FluentIcon Value="@(new Icons.Regular.Size16.Phone())" Color="@Color.Neutral" Slot="end" />
+                    </FluentTextField>
+                </FluentStack>
+            </FluentStack>
+            <FluentValidationMessage Class="ml-32 -mb-5" For="@(() => model.PhoneNumber)" />
+        </FluentGridItem>
+
+        <FluentGridItem xs="12" sm="6" xl="3">
+            <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                <FluentLabel Weight="@FontWeight.Bolder"
+                             Color="@Color.Neutral"
+                             Style="width:8rem; min-width:8rem; text-align:right;">
+                    Premium
+                </FluentLabel>
+                <FluentSwitch @bind-Value=model.PremiumUser
+                              @bind-Value:after=OnPremiumUserChanged />
+            </FluentStack>
+        </FluentGridItem>
+        <FluentGridItem xs="12" sm="6" xl="3">
+            <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                <FluentLabel Weight="@FontWeight.Bolder"
+                             Color="@Color.Neutral"
+                             Style="width:8rem; min-width:8rem; text-align:right;">
+                    Abonnement
+                </FluentLabel>
+                <FluentSelect Items="SubscriptionPlans"
+                              Disabled=@(!model.PremiumUser)
+                              TOption="Option<FAST.POC.Models.SubscriptionPlans>"
+                              TOption="Option<FAST.POC.Models.SubscriptionPlans>"
+                              @bind-SelectedOption="SelectedSubscriptionPlan"
+                              OptionText=@(o => o.Text)
+                              Appearance="Appearance.Filled"
+                              style="width: 100%;" />
+            </FluentStack>
+        </FluentGridItem>
+
+        <FluentGridItem xs="12" sm="6" xl="3">
+            <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                <FluentLabel Weight="@FontWeight.Bolder"
+                             Color="@Color.Neutral"
+                             Style="width:8rem; min-width:8rem; text-align:right;">
+                    Légume préféré
+                </FluentLabel>
+                <FluentRadioGroup Class="fluent-field-group" @bind-Value=model.FavoriteVegetable>
+                    @foreach (var vegetable in Vegetables)
+                    {
+                        <FluentRadio Value="vegetable.Value">@vegetable.Text</FluentRadio>
+                    }
+                </FluentRadioGroup>
+            </FluentStack>
+        </FluentGridItem>
+
+        <FluentGridItem xs="12" sm="6" xl="3">
+            <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                <FluentLabel Weight="@FontWeight.Bolder"
+                             Color="@Color.Neutral"
+                             Style="width:8rem; min-width:8rem; text-align:right;">
+                    Fruits préférés
+                </FluentLabel>
+                <FluentStack Class="fluent-field-group">
+                    @foreach (var fruit in Fruits)
+                    {
+                        <FluentCheckbox Value="@model.FavoriteFruits.Contains(fruit.Value)"
+                                        ValueChanged="() => OnFruitChanged(fruit.Value)"
+                                        Label="@fruit.Text" />
+                    }
+                </FluentStack>
+            </FluentStack>
+        </FluentGridItem>
+
+        <FluentGridItem xs="12" sm="6" xl="3">
+            <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                <FluentLabel Weight="@FontWeight.Bolder"
+                             Color="@Color.Neutral"
+                             Style="width:8rem; min-width:8rem; text-align:right;">
+                    Température préférée
+                </FluentLabel>
+                <FluentStack Orientation="Orientation.Horizontal">
+                    <FluentSlider @bind-Value=model.FavoriteTemperature
+                                  Class="fluent-field"
+                                  Min="0" Max="100" Step="5">
+                        <FluentSliderLabel Position="0">0&#8451;</FluentSliderLabel>
+                        <FluentSliderLabel Position="100">100&#8451;</FluentSliderLabel>
+                    </FluentSlider>
+                    <FluentLabel Weight="@FontWeight.Bolder"
+                                 Color="@Color.Neutral"
+                                 Style="width:1.5rem; min-width:1.5rem; text-align:right;">
+                        @model.FavoriteTemperature
+                    </FluentLabel>
+
+                </FluentStack>
+            </FluentStack>
+        </FluentGridItem>
+
+        <FluentGridItem xs="12" sm="6" xl="3">
+            <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                <FluentLabel Weight="@FontWeight.Bolder"
+                             Color="@Color.Neutral"
+                             Style="width:8rem; min-width:8rem; text-align:right;">
+                    Evaluation client
+                </FluentLabel>
+                <FluentRating Max="5"
+                              Class="fluent-field-group"
+                              @bind-Value="@model.ClientEvaluation"
+                              AllowReset="true" />
+            </FluentStack>
+        </FluentGridItem>
+
+    </FluentGrid>
+
+    <FluentButton Appearance="Appearance.Accent"
+                  IconStart="@(new Icons.Regular.Size16.Save())"
+                  Class="mt-4"
+                  type="ButtonType.Submit">
+        Sauvegarder
+    </FluentButton>
+</EditForm>
 
 @code {
     private readonly FAST.POC.Models.Person model = new();
@@ -265,4 +282,7 @@
             model.FavoriteFruits.Add(fruit);
         }
     }
+
+    private void SubmitValidForm()
+        => Console.WriteLine("Form Submitted Successfully!");
 }
