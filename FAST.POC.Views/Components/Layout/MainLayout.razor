@@ -2,6 +2,7 @@
 
 @inherits LayoutComponentBase
 @inject AccentBaseColor AccentBaseColor
+@inject IJSRuntime JS;
 
 <FluentMenuProvider />
 <FluentTooltipProvider />
@@ -17,11 +18,19 @@
                     onclick=@(() => Expanded = !Expanded) />
         <div>FAST.POC</div>
         <div class="header-right-butttons-group">
+
+            <FluentIcon Value="@(new Icons.Regular.Size20.FullScreenMaximize())"
+                        Color="Color.Fill"
+                        Id="FullScreenButton"
+                        @onclick="@(ToggleFullscreen)" />
+            <FluentTooltip Anchor="FullScreenButton" HideTooltipOnCursorLeave="true" Position=TooltipPosition.Start Delay=100>Plein éwcran</FluentTooltip>
+
             <FluentIcon Value="@(new Icons.Regular.Size20.Color())"
                         Color="Color.Fill"
                         Id="ThemeMenuButton"
                         @onclick="@(() => ThemeMenuExpanded = !ThemeMenuExpanded)" />
             <FluentTooltip Anchor="ThemeMenuButton" HideTooltipOnCursorLeave="true" Position=TooltipPosition.Start Delay=100>Thème</FluentTooltip>
+
             <FluentMenu Anchor="ThemeMenuButton" @bind-Open="ThemeMenuExpanded" Class="">
                 @foreach (var color in OfficeColors)
                 {
@@ -116,5 +125,10 @@
     private void ChangeTheme(OfficeColor color)
     {
         OfficeColor = color;
+    }
+
+    private async Task ToggleFullscreen()
+    {
+        await JS.InvokeVoidAsync("toggleFullscreen");
     }
 }
