@@ -146,8 +146,7 @@
                          Style="width:8rem; min-width:8rem; text-align:right;">
                 Légume préféré
             </FluentLabel>
-            <FluentRadioGroup @bind-Value=model.FavoriteVegetable
-                              Style="padding:0 calc(var(--design-unit) * 2.25px);">
+            <FluentRadioGroup Class="fluent-field-group" @bind-Value=model.FavoriteVegetable>
                 @foreach (var vegetable in Vegetables)
                 {
                     <FluentRadio Value="vegetable.Value">@vegetable.Text</FluentRadio>
@@ -163,7 +162,7 @@
                          Style="width:8rem; min-width:8rem; text-align:right;">
                 Fruits préférés
             </FluentLabel>
-            <FluentStack Style="padding:0 calc(var(--design-unit) * 2.25px); display:flex; flex-wrap:wrap">
+            <FluentStack Class="fluent-field-group">
                 @foreach (var fruit in Fruits)
                 {
                     <FluentCheckbox Value="@model.FavoriteFruits.Contains(fruit.Value)"
