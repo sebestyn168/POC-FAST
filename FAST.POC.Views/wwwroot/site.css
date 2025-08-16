@@ -299,3 +299,7 @@ fluent-option {
     right: 0 !important;
     height: calc(((var(--base-height-multiplier) + var(--density)) * var(--design-unit)) * 1px) !important;
 }
+
+.fluent-persona .name {
+    margin-inline-start: 8px !important;
+}
