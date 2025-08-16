@@ -9,3 +9,10 @@
         }
     }
 }
+
+function registerFullscreenHandler(dotNetHelper) {
+    document.addEventListener('fullscreenchange', () => {
+        dotNetHelper.invokeMethodAsync('UpdateFullscreenState', 
+            !!document.fullscreenElement);
+    });
+}

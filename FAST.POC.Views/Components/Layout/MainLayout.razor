@@ -19,17 +19,15 @@
         <div>FAST.POC</div>
         <div class="header-right-butttons-group">
 
-            <FluentIcon Value="@(new Icons.Regular.Size20.FullScreenMaximize())"
+            <FluentIcon Value="@(isFullscreen ? (Icon)new Icons.Regular.Size20.FullScreenMinimize() : (Icon)new Icons.Regular.Size20.FullScreenMaximize())"
                         Color="Color.Fill"
-                        Id="FullScreenButton"
+                        Title=@(isFullscreen ? "écran normal" : "plein écran")
                         @onclick="@(ToggleFullscreen)" />
-            <FluentTooltip Anchor="FullScreenButton" HideTooltipOnCursorLeave="true" Position=TooltipPosition.Start Delay=100>Plein éwcran</FluentTooltip>
 
             <FluentIcon Value="@(new Icons.Regular.Size20.Color())"
                         Color="Color.Fill"
-                        Id="ThemeMenuButton"
+                        Title="Thème"
                         @onclick="@(() => ThemeMenuExpanded = !ThemeMenuExpanded)" />
-            <FluentTooltip Anchor="ThemeMenuButton" HideTooltipOnCursorLeave="true" Position=TooltipPosition.Start Delay=100>Thème</FluentTooltip>
 
             <FluentMenu Anchor="ThemeMenuButton" @bind-Open="ThemeMenuExpanded" Class="">
                 @foreach (var color in OfficeColors)
@@ -56,9 +54,8 @@
             </FluentMenu>
             <FluentIcon Value="@(Mode == DesignThemeModes.Light ? (Icon)new Icons.Regular.Size20.WeatherSunny() : (Icon)new Icons.Regular.Size20.WeatherMoon())"
                         Color="Color.Fill"
-                        Id="ModeButton"
+                        Title=@(Mode == DesignThemeModes.Light ? "Passer au mode sombre" : "Passer au mode clair")
                         onclick=@(OnModeChanged) />
-            <FluentTooltip Anchor="ModeButton" HideTooltipOnCursorLeave="true" Position=TooltipPosition.Start Delay=100>Mode</FluentTooltip>
         </div>
     </FluentHeader>
     <FluentStack Class="main" Orientation="Orientation.Horizontal" Width="100%">
@@ -88,6 +85,29 @@
     private DesignThemeModes Mode { get; set; } = DesignThemeModes.Dark;
     private OfficeColor OfficeColor { get; set; }
 
+    private bool isFullscreen = false;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("registerFullscreenHandler",
+                DotNetObjectReference.Create(this));
+        }
+    }
+
+    [JSInvokable]
+    public void UpdateFullscreenState(bool state)
+    {
+        isFullscreen = state;
+        StateHasChanged();
+    }
+
+    private async Task ToggleFullscreen()
+    {
+        await JS.InvokeVoidAsync("toggleFullscreen");
+    }
+
     private void OnModeChanged()
     {
         Mode = Mode == DesignThemeModes.Dark
@@ -95,7 +115,7 @@
             : DesignThemeModes.Dark;
     }
 
-    private Dictionary<OfficeColor, string  > OfficeColors = new()
+    private Dictionary<OfficeColor, string> OfficeColors = new()
     {
         {OfficeColor.Windows, "Windows"},
         {OfficeColor.Office, "Office"},
@@ -108,27 +128,10 @@
     {
         await Task.Yield();
         OfficeColor = color ?? OfficeColor.Windows;
-
-        // OfficeColor = args.Value switch
-        // {
-        //     "Windows" => OfficeColor.Windows,
-        //     "Office" => OfficeColor.Office,
-        //     "Teams" => OfficeColor.Teams,
-        //     "Power BI" => OfficeColor.PowerBI,
-        //     "Power Apps" => OfficeColor.PowerApps,
-        // };
-
-        // var swatch = $"#{args.Id}".ToSwatch();
-        // await AccentBaseColor.SetValueFor(menubutton.Button!.Element, swatch);
     }
 
     private void ChangeTheme(OfficeColor color)
     {
         OfficeColor = color;
-    }
-
-    private async Task ToggleFullscreen()
-    {
-        await JS.InvokeVoidAsync("toggleFullscreen");
     }
 }
