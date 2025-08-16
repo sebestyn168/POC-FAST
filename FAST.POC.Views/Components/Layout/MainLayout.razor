@@ -26,6 +26,7 @@
 
             <FluentIcon Value="@(new Icons.Regular.Size20.Color())"
                         Color="Color.Fill"
+                        id="ThemeMenuButton"
                         Title="Thème"
                         @onclick="@(() => ThemeMenuExpanded = !ThemeMenuExpanded)" />
 
@@ -52,6 +53,7 @@
                     </FluentMenuItem>
                 }
             </FluentMenu>
+
             <FluentIcon Value="@(Mode == DesignThemeModes.Light ? (Icon)new Icons.Regular.Size20.WeatherSunny() : (Icon)new Icons.Regular.Size20.WeatherMoon())"
                         Color="Color.Fill"
                         Title=@(Mode == DesignThemeModes.Light ? "Passer au mode sombre" : "Passer au mode clair")
