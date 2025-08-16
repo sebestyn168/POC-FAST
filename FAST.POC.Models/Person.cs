@@ -24,5 +24,9 @@
         public List<Fruits> FavoriteFruits { get; set; } = [];
 
         public Vegetables? FavoriteVegetable { get; set; }
+
+        public int FavoriteTemperature { get; set; }
+
+        public int ClientEvaluation { get; set; }
     }
 }

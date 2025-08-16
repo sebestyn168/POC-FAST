@@ -285,6 +285,10 @@ fluent-option {
     gap: .5rem;
 }
 
+.fluent-field {
+    padding: 0 var(--field-padding);
+}
+
 .fluent-field-group {
     padding: 0 var(--field-padding);
     display: flex;

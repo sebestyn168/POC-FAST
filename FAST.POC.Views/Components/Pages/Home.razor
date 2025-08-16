@@ -173,6 +173,44 @@
         </FluentStack>
     </FluentGridItem>
 
+    <FluentGridItem xs="12" sm="6" xl="3">
+        <FluentStack VerticalAlignment="VerticalAlignment.Center">
+            <FluentLabel Weight="@FontWeight.Bolder"
+                         Color="@Color.Neutral"
+                         Style="width:8rem; min-width:8rem; text-align:right;">
+                Température préférée
+            </FluentLabel>
+            <FluentStack Orientation="Orientation.Horizontal">
+                <FluentSlider @bind-Value=model.FavoriteTemperature
+                              Class="fluent-field"
+                              Min="0" Max="100" Step="5">
+                    <FluentSliderLabel Position="0">0&#8451;</FluentSliderLabel>
+                    <FluentSliderLabel Position="100">100&#8451;</FluentSliderLabel>
+                </FluentSlider>
+                <FluentLabel Weight="@FontWeight.Bolder"
+                             Color="@Color.Neutral"
+                             Style="width:1.5rem; min-width:1.5rem; text-align:right;">
+                    @model.FavoriteTemperature
+                </FluentLabel>
+
+            </FluentStack>
+        </FluentStack>
+    </FluentGridItem>
+
+    <FluentGridItem xs="12" sm="6" xl="3">
+        <FluentStack VerticalAlignment="VerticalAlignment.Center">
+            <FluentLabel Weight="@FontWeight.Bolder"
+                         Color="@Color.Neutral"
+                         Style="width:8rem; min-width:8rem; text-align:right;">
+                Evaluation client
+            </FluentLabel>
+            <FluentRating Max="5"
+                          Class="fluent-field-group"
+                          @bind-Value="@model.ClientEvaluation"
+                          AllowReset="true" />
+        </FluentStack>
+    </FluentGridItem>
+
 </FluentGrid>
 
 @code {
