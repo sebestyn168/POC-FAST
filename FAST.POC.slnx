@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Clients/">
     <Project Path="FAST.POC.Client.Server/FAST.POC.Client.Server.csproj" />
+    <Project Path="FAST.POC.Client.WASM/FAST.POC.Client.WASM.csproj" Id="96ab9765-9a70-42d1-8b44-c5ba1e34f719" />
   </Folder>
   <Project Path="FAST.POC.Models/FAST.POC.Models.csproj" Id="c4d87a47-b9fc-4ed4-84cb-716eb3772fe2" />
   <Project Path="FAST.POC.Views/FAST.POC.Views.csproj" />
