@@ -230,8 +230,80 @@
     </FluentButton>
 </EditForm>
 
+<hr />
+
+<FluentStack Orientation="Orientation.Vertical" VerticalGap="10">
+    <FluentStack Wrap=true>
+        <FluentButton Appearance=Appearance.Neutral @onclick="@(() => _toastService.ShowSuccess("Success confirmation."))">
+            <FluentIcon Value="@(new Icons.Filled.Size20.CheckmarkCircle())" Color="@Color.Success" Slot="start" />
+            Show Success
+        </FluentButton>
+        <FluentButton Appearance=Appearance.Neutral @onclick="@(() => _toastService.ShowWarning("Warning confirmation."))">
+            <FluentIcon Value="@(new Icons.Filled.Size20.Warning())" Color="@Color.Warning" Slot="start" />
+            Show Warning
+        </FluentButton>
+        <FluentButton Appearance=Appearance.Neutral @onclick="@(() => _toastService.ShowError("Error confirmation."))">
+            <FluentIcon Value="@(new Icons.Filled.Size20.DismissCircle())" Color="@Color.Error" Slot="start" />
+            Show Error
+        </FluentButton>
+        <FluentButton Appearance=Appearance.Neutral @onclick="@(() => _toastService.ShowInfo("Info confirmation."))">
+            <FluentIcon Value="@(new Icons.Filled.Size20.Info())" Color="@Color.Info" Slot="start" />
+            Show Info
+        </FluentButton>
+        <FluentButton Appearance=Appearance.Neutral @onclick="@(() => _toastService.ShowProgress("Progress confirmation."))">
+            <FluentIcon Value="@(new Icons.Regular.Size20.Flash())" Color="@Color.Neutral" Slot="start" />
+            Show progress
+        </FluentButton>
+        <FluentButton Appearance=Appearance.Neutral @onclick="@(() => _toastService.ShowUpload("Upload confirmation."))">
+            <FluentIcon Value="@(new Icons.Regular.Size20.ArrowUpload())" Color="@Color.Neutral" Slot="start" />
+            Show upload
+        </FluentButton>
+        <FluentButton Appearance=Appearance.Neutral @onclick="@(() => _toastService.ShowDownload("Download confirmation."))">
+            <FluentIcon Value="@(new Icons.Regular.Size20.ArrowDownload())" Color="@Color.Neutral" Slot="start" />
+            Show download
+        </FluentButton>
+        <FluentButton Appearance=Appearance.Neutral @onclick="@(() => _toastService.ShowEvent("Event confirmation."))">
+            <FluentIcon Value="@(new Icons.Regular.Size20.CalendarLtr())" Color="@Color.Neutral" Slot="start" />
+            Show event
+        </FluentButton>
+        <FluentButton Appearance=Appearance.Neutral @onclick="@(() => _toastService.ShowMention("Mention confirmation."))">
+            <FluentIcon Value="@(new Icons.Regular.Size20.Person())" Color="@Color.Neutral" Slot="start" />
+            Show mention
+        </FluentButton>
+        <FluentButton Appearance=Appearance.Neutral @onclick="@(() => _toastService.ShowCustom("Custom confirmation.", null, null, null, (new Icons.Regular.Size24.Delete(), Color.Accent)))">
+            <FluentIcon Value="@(new Icons.Regular.Size20.Delete())" Color="@Color.Neutral" Slot="start" />
+            Show custom
+        </FluentButton>
+    </FluentStack>
+    <FluentStack Wrap=true>
+        <FluentButton Appearance=Appearance.Neutral @onclick="@(() => _toastService.ShowCustom("Confirmation without an icon."))">
+            Without icon
+        </FluentButton>
+
+        <FluentButton Appearance=Appearance.Neutral @onclick="@(() => _toastService.ShowSuccess("Success confirmation with action.", null, "Action", EventCallback.Factory.Create<ToastResult>(this, () => _toastService.ShowEvent("Action confirmation."))))">
+            With action
+        </FluentButton>
+
+        <FluentButton Appearance=Appearance.Neutral @onclick="@(() => _toastService.ShowInfo("Info confirmation custom settings.", timeout: 10000))">
+            Custom timeout
+        </FluentButton>
+
+        <FluentButton Appearance=Appearance.Neutral @onclick="@(() => _toastService.ShowSuccess("Success confirmation with a lot of text to see what a toast looks like when it's really big."))">
+            <FluentIcon Value="@(new Icons.Filled.Size20.CheckmarkCircle())" Color="@Color.Success" Slot="start" />
+            Long Success
+        </FluentButton>
+    </FluentStack>
+</FluentStack>
+
 @code {
     private readonly FAST.POC.Models.Person model = new();
+
+    private readonly IToastService _toastService;
+
+    public Home(IToastService toastService)
+    {
+        _toastService = toastService;
+    }
 
     private List<Option<Fruits>> Fruits =
     [

@@ -18,4 +18,8 @@
 	  <ProjectReference Include="..\FAST.POC.Models\FAST.POC.Models.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="wwwroot\images\" />
+	</ItemGroup>
+
 </Project>

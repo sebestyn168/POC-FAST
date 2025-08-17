@@ -12,6 +12,8 @@ builder.Services
 builder.Services
     .AddFluentUIComponents()
     .AddScoped<ITooltipService, TooltipService>()
+    .AddScoped<IDialogService, DialogService>()
+    .AddScoped<IToastService, ToastService>()
     ;
 
 var app = builder.Build();

@@ -299,3 +299,15 @@ fluent-option {
     right: 0 !important;
     height: calc(((var(--base-height-multiplier) + var(--density)) * var(--design-unit)) * 1px) !important;
 }
+
+.fluent-persona .name {
+    margin-inline-start: 8px !important;
+}
+
+.header-right-butttons-group .fluentui-counterbadge-container {
+    margin-top: 0.25rem;
+}
+
+.overlay {
+    background: rgba(0, 0, 0, 0.5) !important;
+}
