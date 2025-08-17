@@ -17,4 +17,8 @@ builder.Services
     .AddScoped<IToastService, ToastService>()
     ;
 
+builder.Services
+    .ConfigureWebServices()
+    ;
+
 await builder.Build().RunAsync();

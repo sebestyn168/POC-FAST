@@ -16,6 +16,10 @@ builder.Services
     .AddScoped<IToastService, ToastService>()
     ;
 
+builder.Services
+    .ConfigureWebServices()
+    ;
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
