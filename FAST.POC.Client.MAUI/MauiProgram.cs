@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.FluentUI.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components.Components.Tooltip;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace FAST.POC.Client.MAUI;
 
@@ -24,6 +25,9 @@ public static class MauiProgram
             .AddScoped<IDialogService, DialogService>()
             .AddScoped<IToastService, ToastService>()
             ;
+
+        builder.Services
+            .ConfigureMauiServices();
 
 #if DEBUG
         builder.Services.AddBlazorWebViewDeveloperTools();
