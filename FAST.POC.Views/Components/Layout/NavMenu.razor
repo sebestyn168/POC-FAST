@@ -2,25 +2,40 @@
 
 <div class="navmenu">
     <nav class="sitenav" aria-labelledby="main-menu">
-        <FluentNavMenu Id="main-menu" Collapsible="true" @bind-Expanded="Expanded" Width="250" Class="nav-menu">
+        <FluentNavMenu Id="main-menu"
+                       Collapsible="true"
+                       CollapsedChildNavigation=true
+                       @bind-Expanded="Expanded"
+                       Class="nav-menu">
             <FluentNavLink Href="/" Match="NavLinkMatch.All"
                            Id="NavMenuHome"
                            Icon="@(new Icons.Regular.Size20.Home())"
                            IconColor="Color.Accent">
                 Home
             </FluentNavLink>
-            <FluentNavLink Href="counter"
-                           Id="NavMenuCounter"
-                           Icon="@(new Icons.Regular.Size20.NumberSymbolSquare())"
-                           IconColor="Color.Accent">
-                Counter
-            </FluentNavLink>
-            <FluentNavLink Href="weather"
-                           Id="NavMenuWeather"
-                           Icon="@(new Icons.Regular.Size20.WeatherPartlyCloudyDay())"
-                           IconColor="Color.Accent">
-                Weather
-            </FluentNavLink>
+            <FluentNavGroup Title="Autres"
+                            id="NavMenuAutres"
+                            Icon="@(new Icons.Regular.Size24.LeafThree())">
+                <FluentNavLink Href="counter"
+                               Id="NavMenuCounter"
+                               Icon="@(new Icons.Regular.Size20.NumberSymbolSquare())"
+                               IconColor="Color.Accent">
+                    Counter
+                </FluentNavLink>
+                <FluentNavLink Href="weather"
+                               Id="NavMenuWeather"
+                               Icon="@(new Icons.Regular.Size20.WeatherPartlyCloudyDay())"
+                               IconColor="Color.Accent">
+                    Weather
+                </FluentNavLink>
+            </FluentNavGroup>
+            @if (!Expanded)
+            {
+                <FluentTooltip Anchor="NavMenuHome" HideTooltipOnCursorLeave="true" Position=TooltipPosition.End Delay=100>Home</FluentTooltip>
+                <FluentTooltip Anchor="NavMenuAutres" HideTooltipOnCursorLeave="true" Position=TooltipPosition.End Delay=100>Home</FluentTooltip>
+                @*<FluentTooltip Anchor="NavMenuCounter" HideTooltipOnCursorLeave="true" Position=TooltipPosition.End Delay=100>Counter</FluentTooltip>
+                <FluentTooltip Anchor="NavMenuWeather" HideTooltipOnCursorLeave="true" Position=TooltipPosition.End Delay=100>Weather</FluentTooltip> *@
+            }
         </FluentNavMenu>
     </nav>
 </div>
