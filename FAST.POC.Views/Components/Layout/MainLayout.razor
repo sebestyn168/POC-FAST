@@ -1,36 +1,35 @@
 ﻿@using Microsoft.FluentUI.AspNetCore.Components.DesignTokens
 
 @inherits LayoutComponentBase
-@inject AccentBaseColor AccentBaseColor
-@inject IJSRuntime JS;
 
 <FluentMenuProvider />
 <FluentTooltipProvider />
+<FluentDialogProvider />
 <FluentDesignTheme OfficeColorChanged="OnOfficeColorChanged"
-                   Mode=@(Mode)
-                   OfficeColor=@(OfficeColor)
+                   Mode=@(_mode)
+                   OfficeColor=@(_officeColor)
                    StorageName="theme" />
 
 <FluentLayout>
     <FluentHeader>
         <FluentIcon Value="@(new Icons.Regular.Size20.Navigation())"
                     Color="Color.Fill"
-                    onclick=@(() => Expanded = !Expanded) />
+                    onclick=@(() => _expanded = !_expanded) />
         <div>FAST.POC</div>
         <div class="header-right-butttons-group">
 
-            <FluentIcon Value="@(isFullscreen ? (Icon)new Icons.Regular.Size20.FullScreenMinimize() : (Icon)new Icons.Regular.Size20.FullScreenMaximize())"
+            <FluentIcon Value="@(_isFullscreen ? (Icon)new Icons.Regular.Size20.FullScreenMinimize() : (Icon)new Icons.Regular.Size20.FullScreenMaximize())"
                         Color="Color.Fill"
-                        Title=@(isFullscreen ? "écran normal" : "plein écran")
+                        Title=@(_isFullscreen ? "écran normal" : "plein écran")
                         @onclick="@(ToggleFullscreen)" />
 
             <FluentIcon Value="@(new Icons.Regular.Size20.Color())"
                         Color="Color.Fill"
                         id="ThemeMenuButton"
                         Title="Thème"
-                        @onclick="@(() => ThemeMenuExpanded = !ThemeMenuExpanded)" />
+                        @onclick="@(() => _themeMenuExpanded = !_themeMenuExpanded)" />
 
-            <FluentMenu Anchor="ThemeMenuButton" @bind-Open="ThemeMenuExpanded" Class="">
+            <FluentMenu Anchor="ThemeMenuButton" @bind-Open="_themeMenuExpanded" Class="">
                 @foreach (var color in OfficeColors)
                 {
                     <FluentMenuItem Onclick=@(() => ChangeTheme(color.Key))>
@@ -40,7 +39,7 @@
                                         Slot="start" />
                         </span>
                         @color.Value
-                        @if (color.Key == OfficeColor)
+                        @if (color.Key == _officeColor)
 
                         {
 
@@ -54,9 +53,9 @@
                 }
             </FluentMenu>
 
-            <FluentIcon Value="@(Mode == DesignThemeModes.Light ? (Icon)new Icons.Regular.Size20.WeatherSunny() : (Icon)new Icons.Regular.Size20.WeatherMoon())"
+            <FluentIcon Value="@(_mode == DesignThemeModes.Light ? (Icon)new Icons.Regular.Size20.WeatherSunny() : (Icon)new Icons.Regular.Size20.WeatherMoon())"
                         Color="Color.Fill"
-                        Title=@(Mode == DesignThemeModes.Light ? "Passer au mode sombre" : "Passer au mode clair")
+                        Title=@(_mode == DesignThemeModes.Light ? "Passer au mode sombre" : "Passer au mode clair")
                         onclick=@(OnModeChanged) />
 
             <FluentPersona Name=" Nicolas Sebestyén"
@@ -65,10 +64,18 @@
                            Class="ml-4"
                            ImageSize="40px">
             </FluentPersona>
+
+            <FluentCounterBadge Count="5" Appearance="Appearance.Lightweight">
+                <FluentButton Appearance="Appearance.Accent"
+                              OnClick="OpenAlerts">
+                    <FluentIcon Value="@(new Icons.Regular.Size24.Alert())" 
+                                Color="@Color.Fill" />
+                </FluentButton>
+            </FluentCounterBadge>
         </div>
     </FluentHeader>
     <FluentStack Class="main" Orientation="Orientation.Horizontal" Width="100%">
-        <NavMenu Expanded="Expanded" />
+        <NavMenu Expanded="_expanded" />
         <FluentBodyContent Class="body-content">
             <div class="content">
                 @Body
@@ -89,18 +96,32 @@
 </div>
 
 @code {
-    private bool Expanded { get; set; } = true;
-    private bool ThemeMenuExpanded { get; set; } = false;
-    private DesignThemeModes Mode { get; set; } = DesignThemeModes.Dark;
-    private OfficeColor OfficeColor { get; set; }
+    private readonly AccentBaseColor _accentBaseColor;
+    private readonly IDialogService _dialogService;
+    private readonly IJSRuntime _JS;
 
-    private bool isFullscreen = false;
+    public MainLayout(
+        AccentBaseColor accentBaseColor,
+        IDialogService dialogService,
+        IJSRuntime JS)
+    {
+        _accentBaseColor = accentBaseColor;
+        _dialogService = dialogService;
+        _JS = JS;
+
+    }
+
+    private bool _expanded = true;
+    private bool _themeMenuExpanded = false;
+    private DesignThemeModes _mode = DesignThemeModes.Dark;
+    private OfficeColor _officeColor;
+    private bool _isFullscreen = false;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
         {
-            await JS.InvokeVoidAsync("registerFullscreenHandler",
+            await _JS.InvokeVoidAsync("registerFullscreenHandler",
                 DotNetObjectReference.Create(this));
         }
     }
@@ -108,18 +129,18 @@
     [JSInvokable]
     public void UpdateFullscreenState(bool state)
     {
-        isFullscreen = state;
+        _isFullscreen = state;
         StateHasChanged();
     }
 
     private async Task ToggleFullscreen()
     {
-        await JS.InvokeVoidAsync("toggleFullscreen");
+        await _JS.InvokeVoidAsync("toggleFullscreen");
     }
 
     private void OnModeChanged()
     {
-        Mode = Mode == DesignThemeModes.Dark
+        _mode = _mode == DesignThemeModes.Dark
             ? DesignThemeModes.Light
             : DesignThemeModes.Dark;
     }
@@ -136,11 +157,17 @@
     private async Task OnOfficeColorChanged(OfficeColor? color)
     {
         await Task.Yield();
-        OfficeColor = color ?? OfficeColor.Windows;
+        _officeColor = color ?? OfficeColor.Windows;
     }
 
     private void ChangeTheme(OfficeColor color)
     {
-        OfficeColor = color;
+        _officeColor = color;
+    }
+
+    private async void OpenAlerts(MouseEventArgs args)
+    {
+        var dialog = await _dialogService.ShowInfoAsync("Coucou", "Test");
+        var result = await dialog.Result;
     }
 }
