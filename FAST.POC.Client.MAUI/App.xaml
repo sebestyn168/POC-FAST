@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:FAST.POC.Client.MAUI"
              x:Class="FAST.POC.Client.MAUI.App">
+    
     <Application.Resources>
         <ResourceDictionary>
 
