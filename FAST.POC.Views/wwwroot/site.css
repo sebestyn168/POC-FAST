@@ -2,6 +2,7 @@
 :root {
     --unit: calc(var(--design-unit) * 2px + 2px);
     --half-unit: calc(var(--design-unit) * 1px + 2px);
+    --field-padding: calc(var(--design-unit) * 2.25px);
     --menu-width: 250px;
     --menu-width-mini: 50px;
     --media-xs: 600px;
@@ -277,4 +278,24 @@ nav-menu.collapsed .fluent-nav-text {
 .office-color-power-apps {
     fill: #742774 !important;
     color: #742774 !important;
+}
+
+fluent-option {
+    display: flex;
+    gap: .5rem;
+}
+
+.fluent-field {
+    padding: 0 var(--field-padding);
+}
+
+.fluent-field-group {
+    padding: 0 var(--field-padding);
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.fluent-nav-item .active .positioning-region::before {
+    right: 0 !important;
+    height: calc(((var(--base-height-multiplier) + var(--density)) * var(--design-unit)) * 1px) !important;
 }

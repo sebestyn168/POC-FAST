@@ -2,5 +2,6 @@
   <Folder Name="/Clients/">
     <Project Path="FAST.POC.Client.Server/FAST.POC.Client.Server.csproj" />
   </Folder>
+  <Project Path="FAST.POC.Models/FAST.POC.Models.csproj" Id="c4d87a47-b9fc-4ed4-84cb-716eb3772fe2" />
   <Project Path="FAST.POC.Views/FAST.POC.Views.csproj" />
 </Solution>
