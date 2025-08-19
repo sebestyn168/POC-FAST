@@ -2,17 +2,17 @@
   <Folder Name="/Clients/">
     <Project Path="FAST.POC.Client.MAUI/FAST.POC.Client.MAUI.csproj" />
     <Project Path="FAST.POC.Client.Server/FAST.POC.Client.Server.csproj" />
-    <Project Path="FAST.POC.Client.WASM/FAST.POC.Client.WASM.csproj" Id="96ab9765-9a70-42d1-8b44-c5ba1e34f719" />
+    <Project Path="FAST.POC.Client.WASM/FAST.POC.Client.WASM.csproj" />
   </Folder>
   <Folder Name="/Sclices/">
-    <Project Path="FAST.POC.SliceTest/FAST.POC.SliceTest.csproj" Id="19599506-7070-4d7a-8d5d-93f567ab8b62" />
+    <Project Path="FAST.POC.SliceTest/FAST.POC.SliceTest.csproj" />
   </Folder>
   <Folder Name="/Services/">
-    <Project Path="FAST.POC.Services.Interfaces/FAST.POC.Services.Interfaces.csproj" Id="93ee8f11-b3cb-4750-b6a7-85e8c98e72bc" />
-    <Project Path="FAST.POC.Services.MAUI/FAST.POC.Services.MAUI.csproj" Id="7ab970e8-27c7-4be9-91b8-06272f4dac64" />
-    <Project Path="FAST.POC.Services.Web/FAST.POC.Services.Web.csproj" Id="6f61545d-1caf-4634-871b-b87237a8b063" />
+    <Project Path="FAST.POC.Services.Interfaces/FAST.POC.Services.Interfaces.csproj" />
+    <Project Path="FAST.POC.Services.MAUI/FAST.POC.Services.MAUI.csproj" />
+    <Project Path="FAST.POC.Services.Web/FAST.POC.Services.Web.csproj" />
   </Folder>
-  <Project Path="FAST.POC.Core.Views/FAST.POC.Core.Views.csproj" Id="867d8091-3b26-4277-b8fe-2cfc304a5a9f" />
-  <Project Path="FAST.POC.Models/FAST.POC.Models.csproj" Id="c4d87a47-b9fc-4ed4-84cb-716eb3772fe2" />
+  <Project Path="FAST.POC.Core.Views/FAST.POC.Core.Views.csproj" />
+  <Project Path="FAST.POC.Models/FAST.POC.Models.csproj" />
   <Project Path="FAST.POC.Views/FAST.POC.Views.csproj" />
 </Solution>
