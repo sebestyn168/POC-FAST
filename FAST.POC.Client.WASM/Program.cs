@@ -21,4 +21,6 @@ builder.Services
     .ConfigureWebServices()
     ;
 
+ModelViewMapperConfiguration.ConfigureModelViewMapper(FAST.POC.SliceTest.AssemblyMarker.Assembly);
+
 await builder.Build().RunAsync();

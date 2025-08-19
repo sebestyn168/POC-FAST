@@ -1,0 +1,99 @@
+﻿@attribute [FAST.POC.Core.Views.ModelViewMapper(typeof(Foo2))]
+@inherits FAST.POC.Core.Views.ModelViewMapper.ModelViewMapperBase<Foo2>
+
+<FluentCard MinimalStyle="true">
+    <div class="card-header flex place-content-between">
+        Foo2
+        <FluentIcon Value="new Icons.Filled.Size16.Delete()"
+                    Title="Retirer l'élément"
+                    Color="Color.Warning"
+                    OnClick="RemoveItem" />
+    </div>
+
+    <EditForm Model="@Model" OnValidSubmit="@SubmitValidForm">
+        <FluentGrid AdaptiveRendering="true">
+            <FluentGridItem xs="12" sm="12" md="6">
+                <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                    <FluentLabel Weight="@FontWeight.Bolder"
+                                 Color="@Color.Neutral"
+                                 Style="width:8rem; min-width:8rem; text-align:right;">
+                        Nom
+                    </FluentLabel>
+                    <FluentTextField Placeholder="Nom du paramètre"
+                                     @bind-Value=Model.Name
+                                     Immediate=true
+                                     ImmediateDelay="500"
+                                     Appearance="FluentInputAppearance.Filled"
+                                     style="width: 100%;" />
+                </FluentStack>
+                <FluentValidationMessage Class="ml-32 -mb-5" For="@(() => Model.Name)" />
+            </FluentGridItem>
+
+            <FluentGridItem xs="12" sm="12" md="6">
+                <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                    <FluentLabel Weight="@FontWeight.Bolder"
+                                 Color="@Color.Neutral"
+                                 Style="width:8rem; min-width:8rem; text-align:right;">
+                        Température
+                    </FluentLabel>
+                    <FluentStack Orientation="Orientation.Horizontal">
+                        <FluentSlider @bind-Value=Model.Temperature
+                                      Class="fluent-field"
+                                      Min="0" Max="100" Step="5">
+                            <FluentSliderLabel Position="0">0&#8451;</FluentSliderLabel>
+                            <FluentSliderLabel Position="100">100&#8451;</FluentSliderLabel>
+                        </FluentSlider>
+                        <FluentLabel Weight="@FontWeight.Bolder"
+                                     Color="@Color.Neutral"
+                                     Style="width:1.5rem; min-width:1.5rem; text-align:right;">
+                            @Model.Temperature
+                        </FluentLabel>
+
+                    </FluentStack>
+                </FluentStack>
+            </FluentGridItem>
+
+            <FluentGridItem xs="12" sm="12" md="6">
+                <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                    <FluentLabel Weight="@FontWeight.Bolder"
+                                 Color="@Color.Neutral"
+                                 Style="width:8rem; min-width:8rem; text-align:right;">
+                        Date de départ
+                    </FluentLabel>
+                    <FluentDatePicker Placeholder="Début"
+                                      @bind-Value=Model.StartDate
+                                      Immediate=true
+                                      ImmediateDelay="500"
+                                      Appearance="FluentInputAppearance.Filled"
+                                      style="width: 100%;" />
+                </FluentStack>
+                <FluentValidationMessage Class="ml-32 -mb-5" For="@(() => Model.StartDate)" />
+            </FluentGridItem>
+
+            <FluentGridItem xs="12" sm="12" md="6">
+                <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                    <FluentLabel Weight="@FontWeight.Bolder"
+                                 Color="@Color.Neutral"
+                                 Style="width:8rem; min-width:8rem; text-align:right;">
+                        Date de fin
+                    </FluentLabel>
+                    <FluentDatePicker Placeholder="Fin"
+                                      @bind-Value=Model.EndDate
+                                      Immediate=true
+                                      ImmediateDelay="500"
+                                      Appearance="FluentInputAppearance.Filled"
+                                      style="width: 100%;" />
+                </FluentStack>
+                <FluentValidationMessage Class="ml-32 -mb-5" For="@(() => Model.EndDate)" />
+            </FluentGridItem>
+        </FluentGrid>
+    </EditForm>
+</FluentCard>
+
+@code {
+    private void SubmitValidForm()
+        => Console.WriteLine("Form Submitted Successfully!");
+
+    [Parameter, EditorRequired]
+    public Action RemoveItem { get; set; }
+}

@@ -17,6 +17,7 @@
 	<ItemGroup>
 	  <ProjectReference Include="..\FAST.POC.Models\FAST.POC.Models.csproj" />
 	  <ProjectReference Include="..\FAST.POC.Services.Interfaces\FAST.POC.Services.Interfaces.csproj" />
+	  <ProjectReference Include="..\FAST.POC.SliceTest\FAST.POC.SliceTest.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

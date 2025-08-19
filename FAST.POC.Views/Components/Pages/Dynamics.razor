@@ -1,0 +1,63 @@
+﻿@page "/dynamics"
+@using FAST.POC.SliceTest.Components
+@using FAST.POC.SliceTest.Models
+@using Microsoft.Extensions.DependencyInjection
+
+<PageTitle>Dynamics</PageTitle>
+
+<h1>Dynamics</h1>
+
+<FluentStack Orientation="Orientation.Vertical" VerticalGap="4">
+    <FluentStack Class="mb-2">
+        <FluentButton Appearance="Appearance.Accent" OnClick="AddFoo1">Ajouter Foo1</FluentButton>
+        <FluentButton Appearance="Appearance.Accent" OnClick="AddFoo2">Ajouter Foo2</FluentButton>
+    </FluentStack>
+
+    @foreach (var model in Models)
+    {
+        var modelType = model.GetType();
+        var viewType = ModelViewMapperConfiguration.GetViewTypeForModelType(modelType);
+        var removeItem = new Action(() => { Models.Remove(model); StateHasChanged(); });
+        var parameters = new Dictionary<string, object>
+        {
+        { "Model", model },
+        { "RemoveItem", removeItem },
+        };
+        <DynamicComponent Type="@viewType"
+                          @key=model.Id
+                          Parameters="@parameters" />
+    }
+
+</FluentStack>
+
+@code {
+    private List<FooBase> Models = [];
+
+    private void AddFoo1(MouseEventArgs args)
+    {
+        var id = Guid.CreateVersion7();
+        var foo = new Foo1
+        {
+            Id = id,
+            Label = id.ToString(),
+            Nb = Random.Shared.Next(5, 10),
+        };
+
+        Models.Add(foo);
+    }
+
+    private void AddFoo2(MouseEventArgs args)
+    {
+        var id = Guid.CreateVersion7();
+        var foo = new Foo2
+        {
+            Id = id,
+            Name = id.ToString(),
+            Temperature = Random.Shared.Next(15, 85),
+            StartDate = DateTime.Now.AddDays(-Random.Shared.Next(5, 10)),
+            EndDate = DateTime.Now.AddDays(Random.Shared.Next(5, 10)),
+        };
+
+        Models.Add(foo);
+    }
+}

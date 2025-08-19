@@ -27,7 +27,10 @@ public static class MauiProgram
             ;
 
         builder.Services
-            .ConfigureMauiServices();
+            .ConfigureMauiServices()
+            ;
+
+        ModelViewMapperConfiguration.ConfigureModelViewMapper(FAST.POC.SliceTest.AssemblyMarker.Assembly);
 
 #if DEBUG
         builder.Services.AddBlazorWebViewDeveloperTools();

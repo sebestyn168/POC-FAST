@@ -1,0 +1,59 @@
+﻿@attribute [FAST.POC.Core.Views.ModelViewMapper(typeof(Foo1))]
+@inherits FAST.POC.Core.Views.ModelViewMapper.ModelViewMapperBase<Foo1>
+
+<FluentCard MinimalStyle="true">
+    <div class="card-header flex place-content-between">
+        Foo1
+        <FluentIcon Value="new Icons.Filled.Size16.Delete()"
+                    Title="Retirer l'élément"
+                    Color="Color.Warning"
+                    OnClick="RemoveItem"/>
+    </div>
+
+    <EditForm Model="@Model" OnValidSubmit="@SubmitValidForm">
+        <FluentGrid AdaptiveRendering="true">
+
+            <FluentGridItem xs="12" sm="12" md="6">
+                <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                    <FluentLabel Weight="@FontWeight.Bolder"
+                                 Color="@Color.Neutral"
+                                 Style="width:8rem; min-width:8rem; text-align:right;">
+                        Label
+                    </FluentLabel>
+                    <FluentTextField Placeholder="Label du paramètre"
+                                     @bind-Value=Model.Label
+                                     Immediate=true
+                                     ImmediateDelay="500"
+                                     Appearance="FluentInputAppearance.Filled"
+                                     style="width: 100%;" />
+                </FluentStack>
+                <FluentValidationMessage Class="ml-32 -mb-5" For="@(() => Model.Label)" />
+            </FluentGridItem>
+
+            <FluentGridItem xs="12" sm="12" md="6">
+                <FluentStack VerticalAlignment="VerticalAlignment.Center">
+                    <FluentLabel Weight="@FontWeight.Bolder"
+                                 Color="@Color.Neutral"
+                                 Style="width:8rem; min-width:8rem; text-align:right;">
+                        Nombre
+                    </FluentLabel>
+                    <FluentNumberField Placeholder="Nombre d'éléménts associés au paramètre"
+                                       @bind-Value=Model.Nb
+                                       Immediate=true
+                                       ImmediateDelay="500"
+                                       Appearance="FluentInputAppearance.Filled"
+                                       style="width: 100%;" />
+                </FluentStack>
+                <FluentValidationMessage Class="ml-32 -mb-5" For="@(() => Model.Label)" />
+            </FluentGridItem>
+        </FluentGrid>
+    </EditForm>
+</FluentCard>
+
+@code {
+    private void SubmitValidForm()
+        => Console.WriteLine("Form Submitted Successfully!");
+
+    [Parameter, EditorRequired]
+    public Action RemoveItem { get; set; }
+}

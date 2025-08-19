@@ -1,0 +1,15 @@
+﻿@* 
+@view(Model)
+
+@code {
+    [Parameter, EditorRequired]
+    public object Model { get; set; }
+
+    private ModelViewMapperBase view;
+
+    protected override void OnInitialized()
+    {
+        view = Microsoft.Extensions.DependencyInjection.ModelViewMapperConfiguration.GetView(Model.GetType());
+    }  
+}
+ *@
