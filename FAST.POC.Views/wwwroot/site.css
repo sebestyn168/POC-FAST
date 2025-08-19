@@ -6,7 +6,7 @@
     --menu-width: 250px;
     --menu-width-mini: 50px;
     --media-xs: 600px;
-    --media-xs: 960px;
+    --media-sm: 960px;
     --media-md: 1280px;
     --media-lg: 1920px;
     --media-xl: 2560px;
@@ -310,4 +310,22 @@ fluent-option {
 
 .overlay {
     background: rgba(0, 0, 0, 0.5) !important;
+}
+
+.card-header {
+    margin-top: calc(var(--design-unit)* -5px);
+    margin-bottom: calc(var(--design-unit)* 5px);
+    padding-top: 2px;
+    padding-bottom: 2px;
+
+    margin-left: calc(var(--design-unit)* -5px);
+    margin-right: calc(var(--design-unit)* -5px);
+    padding-left: calc(var(--design-unit)* 5px);
+    padding-right: calc(var(--design-unit)* 5px);
+    
+    background: var(--accent-fill-rest);
+    color: var(--fill-color);
+    font-family: var(--body-font);
+    font-weight: bold;
+    font-size: var(--type-ramp-plus-1-font-size);
 }

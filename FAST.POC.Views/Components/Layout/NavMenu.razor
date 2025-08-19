@@ -6,6 +6,7 @@
                        @bind-Expanded="Expanded"
                        Class="nav-menu">
             <FluentNavLink Href="/" Match="NavLinkMatch.All"
+                           title="Home"
                            Id="NavMenuHome"
                            Icon="@(new Icons.Regular.Size20.Home())"
                            IconColor="Color.Accent">
@@ -15,25 +16,27 @@
                             id="NavMenuAutres"
                             Icon="@(new Icons.Regular.Size24.LeafThree())">
                 <FluentNavLink Href="counter"
+                               title="Counter"
                                Id="NavMenuCounter"
                                Icon="@(new Icons.Regular.Size20.NumberSymbolSquare())"
                                IconColor="Color.Accent">
                     Counter
                 </FluentNavLink>
                 <FluentNavLink Href="weather"
+                               title="Weather"
                                Id="NavMenuWeather"
                                Icon="@(new Icons.Regular.Size20.WeatherPartlyCloudyDay())"
                                IconColor="Color.Accent">
                     Weather
                 </FluentNavLink>
             </FluentNavGroup>
-            @if (!Expanded)
-            {
-                <FluentTooltip Anchor="NavMenuHome" HideTooltipOnCursorLeave="true" Position=TooltipPosition.End Delay=100>Home</FluentTooltip>
-                <FluentTooltip Anchor="NavMenuAutres" HideTooltipOnCursorLeave="true" Position=TooltipPosition.End Delay=100>Home</FluentTooltip>
-                @*<FluentTooltip Anchor="NavMenuCounter" HideTooltipOnCursorLeave="true" Position=TooltipPosition.End Delay=100>Counter</FluentTooltip>
-                <FluentTooltip Anchor="NavMenuWeather" HideTooltipOnCursorLeave="true" Position=TooltipPosition.End Delay=100>Weather</FluentTooltip> *@
-            }
+
+            <FluentNavLink Href="/dynamics" Match="NavLinkMatch.All"
+                           title="Dynamics"
+                           Icon="@(new Icons.Regular.Size20.DataBarVerticalStar())"
+                           IconColor="Color.Accent">
+                Dynamics
+            </FluentNavLink>
         </FluentNavMenu>
     </nav>
 </div>

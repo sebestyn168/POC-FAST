@@ -12,6 +12,7 @@
     <Project Path="FAST.POC.Services.MAUI/FAST.POC.Services.MAUI.csproj" Id="7ab970e8-27c7-4be9-91b8-06272f4dac64" />
     <Project Path="FAST.POC.Services.Web/FAST.POC.Services.Web.csproj" Id="6f61545d-1caf-4634-871b-b87237a8b063" />
   </Folder>
+  <Project Path="FAST.POC.Core.Views/FAST.POC.Core.Views.csproj" Id="867d8091-3b26-4277-b8fe-2cfc304a5a9f" />
   <Project Path="FAST.POC.Models/FAST.POC.Models.csproj" Id="c4d87a47-b9fc-4ed4-84cb-716eb3772fe2" />
   <Project Path="FAST.POC.Views/FAST.POC.Views.csproj" />
 </Solution>
