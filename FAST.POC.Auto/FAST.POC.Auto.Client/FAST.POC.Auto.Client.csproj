@@ -14,4 +14,9 @@
     <PackageReference Include="Microsoft.FluentUI.AspNetCore.Components.Icons" Version="4.12.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\FAST.POC.Services.Web\FAST.POC.Services.Web.csproj" />
+    <ProjectReference Include="..\..\FAST.POC.Views\FAST.POC.Views.csproj" />
+  </ItemGroup>
+
 </Project>
