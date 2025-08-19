@@ -2,8 +2,12 @@
 @inherits FAST.POC.Core.Views.ModelViewMapper.ModelViewMapperBase<Foo2>
 
 <FluentCard MinimalStyle="true">
-    <div class="card-header">
+    <div class="card-header flex place-content-between">
         Foo2
+        <FluentIcon Value="new Icons.Filled.Size16.Delete()"
+                    Title="Retirer l'élément"
+                    Color="Color.Warning"
+                    OnClick="RemoveItem" />
     </div>
 
     <EditForm Model="@Model" OnValidSubmit="@SubmitValidForm">
@@ -89,4 +93,7 @@
 @code {
     private void SubmitValidForm()
         => Console.WriteLine("Form Submitted Successfully!");
+
+    [Parameter, EditorRequired]
+    public Action RemoveItem { get; set; }
 }

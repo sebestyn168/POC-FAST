@@ -17,7 +17,15 @@
     {
         var modelType = model.GetType();
         var viewType = ModelViewMapperConfiguration.GetViewTypeForModelType(modelType);
-        <DynamicComponent Type="@viewType" Parameters="@(new Dictionary<string, object> { { "Model", model } })" />
+        var removeItem = new Action(() => { Models.Remove(model); StateHasChanged(); });
+        var parameters = new Dictionary<string, object>
+        {
+        { "Model", model },
+        { "RemoveItem", removeItem },
+        };
+        <DynamicComponent Type="@viewType"
+                          @key=model.Id
+                          Parameters="@parameters" />
     }
 
 </FluentStack>
