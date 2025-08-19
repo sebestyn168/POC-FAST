@@ -1,0 +1,61 @@
+﻿<EditForm Model="@Model" OnValidSubmit="@SubmitValidForm">
+
+    <FluentGridItem xs="12" sm="6" xl="3">
+        <FluentStack VerticalAlignment="VerticalAlignment.Center">
+            <FluentLabel Weight="@FontWeight.Bolder"
+                         Color="@Color.Neutral"
+                         Style="width:8rem; min-width:8rem; text-align:right;">
+                Nom
+            </FluentLabel>
+            <FluentTextField Placeholder="Nom du paramètre"
+                             @bind-Value=Model.Name
+                             Immediate=true
+                             ImmediateDelay="500"
+                             Appearance="FluentInputAppearance.Filled"
+                             style="width: 100%;" />
+        </FluentStack>
+        <FluentValidationMessage Class="ml-32 -mb-5" For="@(() => Model.Name)" />
+    </FluentGridItem>
+
+    <FluentGridItem xs="12" sm="6" xl="3">
+        <FluentStack VerticalAlignment="VerticalAlignment.Center">
+            <FluentLabel Weight="@FontWeight.Bolder"
+                         Color="@Color.Neutral"
+                         Style="width:8rem; min-width:8rem; text-align:right;">
+                Date de départ
+            </FluentLabel>
+            <FluentDatePicker Placeholder="Début"
+                              @bind-Value=Model.StartDate
+                              Immediate=true
+                              ImmediateDelay="500"
+                              Appearance="FluentInputAppearance.Filled"
+                              style="width: 100%;" />
+        </FluentStack>
+        <FluentValidationMessage Class="ml-32 -mb-5" For="@(() => Model.StartDate)" />
+    </FluentGridItem>
+
+    <FluentGridItem xs="12" sm="6" xl="3">
+        <FluentStack VerticalAlignment="VerticalAlignment.Center">
+            <FluentLabel Weight="@FontWeight.Bolder"
+                         Color="@Color.Neutral"
+                         Style="width:8rem; min-width:8rem; text-align:right;">
+                Date de fin
+            </FluentLabel>
+            <FluentDatePicker Placeholder="Fin"
+                              @bind-Value=Model.EndDate
+                              Immediate=true
+                              ImmediateDelay="500"
+                              Appearance="FluentInputAppearance.Filled"
+                              style="width: 100%;" />
+        </FluentStack>
+        <FluentValidationMessage Class="ml-32 -mb-5" For="@(() => Model.EndDate)" />
+    </FluentGridItem>
+
+</EditForm>
+@code {
+    [Parameter, EditorRequired]
+    public Foo2 Model { get; set; }
+
+    private void SubmitValidForm()
+        => Console.WriteLine("Form Submitted Successfully!");
+}

@@ -1,0 +1,44 @@
+﻿<EditForm Model="@Model" OnValidSubmit="@SubmitValidForm">
+
+    <FluentGridItem xs="12" sm="6" xl="3">
+        <FluentStack VerticalAlignment="VerticalAlignment.Center">
+            <FluentLabel Weight="@FontWeight.Bolder"
+                         Color="@Color.Neutral"
+                         Style="width:8rem; min-width:8rem; text-align:right;">
+                Label
+            </FluentLabel>
+            <FluentTextField Placeholder="Label du paramètre"
+                             @bind-Value=Model.Label
+                             Immediate=true
+                             ImmediateDelay="500"
+                             Appearance="FluentInputAppearance.Filled"
+                             style="width: 100%;" />
+        </FluentStack>
+        <FluentValidationMessage Class="ml-32 -mb-5" For="@(() => Model.Label)" />
+    </FluentGridItem>
+
+    <FluentGridItem xs="12" sm="6" xl="3">
+        <FluentStack VerticalAlignment="VerticalAlignment.Center">
+            <FluentLabel Weight="@FontWeight.Bolder"
+                         Color="@Color.Neutral"
+                         Style="width:8rem; min-width:8rem; text-align:right;">
+                Nombre
+            </FluentLabel>
+            <FluentNumberField Placeholder="Nombre d'éléménts associés au paramètre"
+                               @bind-Value=Model.Nb
+                               Immediate=true
+                               ImmediateDelay="500"
+                               Appearance="FluentInputAppearance.Filled"
+                               style="width: 100%;" />
+        </FluentStack>
+        <FluentValidationMessage Class="ml-32 -mb-5" For="@(() => Model.Label)" />
+    </FluentGridItem>
+
+</EditForm>
+@code {
+    [Parameter, EditorRequired]
+    public Foo1 Model { get; set; }
+
+    private void SubmitValidForm()
+        => Console.WriteLine("Form Submitted Successfully!");
+}
