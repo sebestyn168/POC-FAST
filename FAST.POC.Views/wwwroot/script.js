@@ -13,6 +13,6 @@
 function registerFullscreenHandler(dotNetHelper) {
     document.addEventListener('fullscreenchange', () => {
         dotNetHelper.invokeMethodAsync('UpdateFullscreenState', 
-            !!Edocument.fullscreenElement);
+            !!document.fullscreenElement);
     });
 }
