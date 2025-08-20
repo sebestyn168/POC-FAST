@@ -22,6 +22,7 @@
   </Folder>
   <Folder Name="/__miscelaneous/">
     <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
     <File Path="Directory.Packages.props" />
   </Folder>
   <Project Path="FAST.POC.Core.Views/FAST.POC.Core.Views.csproj" />
