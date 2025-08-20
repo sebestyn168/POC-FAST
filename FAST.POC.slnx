@@ -1,6 +1,10 @@
 <Solution>
   <Folder Name="/Clients/">
-    <Project Path="FAST.POC.Client.MAUI/FAST.POC.Client.MAUI.csproj" />
+    <Project Path="FAST.POC.Auto/FAST.POC.Auto.Client/FAST.POC.Auto.Client.csproj" Id="83bc172b-7267-4810-a66a-391c2cf48ecf" />
+    <Project Path="FAST.POC.Auto/FAST.POC.Auto/FAST.POC.Auto.csproj" Id="4f806666-a425-4b51-8669-1f9662c72522" />
+    <Project Path="FAST.POC.Client.MAUI/FAST.POC.Client.MAUI.csproj">
+      <Deploy Solution="Debug|*" />
+    </Project>
     <Project Path="FAST.POC.Client.Server/FAST.POC.Client.Server.csproj" />
     <Project Path="FAST.POC.Client.WASM/FAST.POC.Client.WASM.csproj" />
   </Folder>
