@@ -1,12 +1,26 @@
 using FAST.POC.WASM.Components;
 using Microsoft.FluentUI.AspNetCore.Components;
+using Microsoft.FluentUI.AspNetCore.Components.Components.Tooltip;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddRazorComponents()
+builder.Services
+    .AddRazorComponents()
     .AddInteractiveWebAssemblyComponents();
-builder.Services.AddFluentUIComponents();
+
+builder.Services
+    .AddFluentUIComponents()
+    .AddScoped<ITooltipService, TooltipService>()
+    .AddScoped<IDialogService, DialogService>()
+    .AddScoped<IToastService, ToastService>()
+    ;
+
+builder.Services
+    .ConfigureWebServices()
+    ;
+
+ModelViewMapperConfiguration.ConfigureModelViewMapper(FAST.POC.SliceTest.AssemblyMarker.Assembly);
 
 var app = builder.Build();
 
@@ -27,8 +41,10 @@ app.UseHttpsRedirection();
 app.UseAntiforgery();
 
 app.MapStaticAssets();
+
 app.MapRazorComponents<App>()
-    .AddInteractiveWebAssemblyRenderMode()
-    .AddAdditionalAssemblies(typeof(FAST.POC.WASM.Client._Imports).Assembly);
+   .AddAdditionalAssemblies(FAST.POC.Views.AssemblyMarker.Assembly)
+   .AddInteractiveWebAssemblyRenderMode()
+   .AddAdditionalAssemblies(FAST.POC.WASM.Client.AssemblyMarker.Assembly);
 
 app.Run();
