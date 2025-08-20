@@ -16,7 +16,11 @@
     <Project Path="FAST.POC.Services.MAUI/FAST.POC.Services.MAUI.csproj" />
     <Project Path="FAST.POC.Services.Web/FAST.POC.Services.Web.csproj" />
   </Folder>
-  <Folder Name="/_miscelaneous/">
+  <Folder Name="/_Aspire/">
+    <Project Path="FAST.POC.AppHost/FAST.POC.AppHost.csproj" Id="b2bc8b6c-4227-45f7-823c-08e2c20ae539" />
+    <Project Path="FAST.POC.ServiceDefaults/FAST.POC.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/__miscelaneous/">
     <File Path=".gitignore" />
     <File Path="Directory.Packages.props" />
   </Folder>

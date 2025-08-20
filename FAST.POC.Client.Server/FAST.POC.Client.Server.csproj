@@ -7,6 +7,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<ProjectReference Include="..\FAST.POC.ServiceDefaults\FAST.POC.ServiceDefaults.csproj" />
 		<ProjectReference Include="..\FAST.POC.Services.Web\FAST.POC.Services.Web.csproj" />
 		<ProjectReference Include="..\FAST.POC.Views\FAST.POC.Views.csproj" />
 	</ItemGroup>

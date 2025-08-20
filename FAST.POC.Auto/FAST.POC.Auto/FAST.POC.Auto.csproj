@@ -1,22 +1,26 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
-  <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\FAST.POC.Auto.Client\FAST.POC.Auto.Client.csproj" />
-	  <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" />
-  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\FAST.POC.ServiceDefaults\FAST.POC.ServiceDefaults.csproj" />
+		<ProjectReference Include="..\..\FAST.POC.Services.Web\FAST.POC.Services.Web.csproj" />
+		<ProjectReference Include="..\..\FAST.POC.SliceTest\FAST.POC.SliceTest.csproj" />
+		<ProjectReference Include="..\..\FAST.POC.Views\FAST.POC.Views.csproj" />
+		<ProjectReference Include="..\FAST.POC.Auto.Client\FAST.POC.Auto.Client.csproj" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Microsoft.FluentUI.AspNetCore.Components" />
-    <PackageReference Include="Microsoft.FluentUI.AspNetCore.Components.Icons" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.FluentUI.AspNetCore.Components" />
+		<PackageReference Include="Microsoft.FluentUI.AspNetCore.Components.Icons" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="wwwroot\" />
-  </ItemGroup>
+	<ItemGroup>
+		<Folder Include="wwwroot\" />
+	</ItemGroup>
 </Project>
