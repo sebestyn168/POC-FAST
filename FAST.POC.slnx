@@ -1,31 +1,31 @@
 <Solution>
-  <Folder Name="/Clients/">
-    <Project Path="FAST.POC.Auto/FAST.POC.Auto.Client/FAST.POC.Auto.Client.csproj" Id="83bc172b-7267-4810-a66a-391c2cf48ecf" />
-    <Project Path="FAST.POC.Auto/FAST.POC.Auto/FAST.POC.Auto.csproj" Id="4f806666-a425-4b51-8669-1f9662c72522" />
-    <Project Path="FAST.POC.Client.MAUI/FAST.POC.Client.MAUI.csproj">
-      <Deploy Solution="Debug|*" />
-    </Project>
-    <Project Path="FAST.POC.Client.Server/FAST.POC.Client.Server.csproj" />
-    <Project Path="FAST.POC.Client.WASM/FAST.POC.Client.WASM.csproj" />
-  </Folder>
   <Folder Name="/Sclices/">
-    <Project Path="FAST.POC.SliceTest/FAST.POC.SliceTest.csproj" />
+    <Project Path="src/FAST.POC.SliceTest/FAST.POC.SliceTest.csproj" />
   </Folder>
   <Folder Name="/Services/">
-    <Project Path="FAST.POC.Services.Interfaces/FAST.POC.Services.Interfaces.csproj" />
-    <Project Path="FAST.POC.Services.MAUI/FAST.POC.Services.MAUI.csproj" />
-    <Project Path="FAST.POC.Services.Web/FAST.POC.Services.Web.csproj" />
+    <Project Path="src/FAST.POC.Services.Interfaces/FAST.POC.Services.Interfaces.csproj" />
+    <Project Path="src/FAST.POC.Services.MAUI/FAST.POC.Services.MAUI.csproj" />
+    <Project Path="src/FAST.POC.Services.Web/FAST.POC.Services.Web.csproj" />
   </Folder>
   <Folder Name="/_Aspire/">
-    <Project Path="FAST.POC.AppHost/FAST.POC.AppHost.csproj" Id="b2bc8b6c-4227-45f7-823c-08e2c20ae539" />
-    <Project Path="FAST.POC.ServiceDefaults/FAST.POC.ServiceDefaults.csproj" />
+    <Project Path="aspire/FAST.POC.Aspire.AppHost/FAST.POC.Aspire.AppHost.csproj" />
+    <Project Path="aspire/FAST.POC.Aspire.ServiceDefaults/FAST.POC.Aspire.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/_clients/">
+    <Project Path="clients/FAST.POC.Blazor.Auto.Client/FAST.POC.Blazor.Auto.Client.csproj" />
+    <Project Path="clients/FAST.POC.Blazor.Auto/FAST.POC.Blazor.Auto.csproj" />
+    <Project Path="clients/FAST.POC.Blazor.MAUI/FAST.POC.Blazor.MAUI.csproj" />
+    <Project Path="clients/FAST.POC.Blazor.Server/FAST.POC.Blazor.Server.csproj" />
+    <Project Path="clients/FAST.POC.Blazor.WASM.Client/FAST.POC.Blazor.WASM.Client.csproj" />
+    <Project Path="clients/FAST.POC.Blazor.WASM.Host/FAST.POC.Blazor.WASM.Host.csproj" />
+    <Project Path="clients/FAST.POC.Blazor.WASM.Standalone/FAST.POC.Blazor.WASM.Standalone.csproj" />
   </Folder>
   <Folder Name="/__miscelaneous/">
     <File Path=".gitignore" />
     <File Path="Directory.Build.props" />
     <File Path="Directory.Packages.props" />
   </Folder>
-  <Project Path="FAST.POC.Core.Views/FAST.POC.Core.Views.csproj" />
-  <Project Path="FAST.POC.Models/FAST.POC.Models.csproj" />
-  <Project Path="FAST.POC.Views/FAST.POC.Views.csproj" />
+  <Project Path="src/FAST.POC.Core.Views/FAST.POC.Core.Views.csproj" />
+  <Project Path="src/FAST.POC.Models/FAST.POC.Models.csproj" />
+  <Project Path="src/FAST.POC.Views/FAST.POC.Views.csproj" />
 </Solution>
