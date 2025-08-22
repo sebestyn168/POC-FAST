@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\FAST.POC.ServiceDefaults\FAST.POC.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\..\aspire\FAST.POC.Aspire.ServiceDefaults\FAST.POC.Aspire.ServiceDefaults.csproj" />
     <ProjectReference Include="..\..\FAST.POC.Services.Web\FAST.POC.Services.Web.csproj" />
     <ProjectReference Include="..\..\FAST.POC.SliceTest\FAST.POC.SliceTest.csproj" />
     <ProjectReference Include="..\..\FAST.POC.Views\FAST.POC.Views.csproj" />
