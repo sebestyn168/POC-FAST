@@ -1,6 +1,6 @@
 ﻿using Foundation;
 
-namespace FAST.POC.Client.MAUI
+namespace FAST.POC.Blazor.MAUI
 {
     [Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate

@@ -1,7 +1,7 @@
 ﻿using ObjCRuntime;
 using UIKit;
 
-namespace FAST.POC.Client.MAUI
+namespace FAST.POC.Blazor.MAUI
 {
     public class Program
     {

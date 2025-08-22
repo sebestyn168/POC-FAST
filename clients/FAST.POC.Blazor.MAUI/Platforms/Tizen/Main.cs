@@ -2,7 +2,7 @@ using Microsoft.Maui;
 using Microsoft.Maui.Hosting;
 using System;
 
-namespace FAST.POC.Client.MAUI
+namespace FAST.POC.Blazor.MAUI
 {
     internal class Program : MauiApplication
     {

@@ -16,7 +16,7 @@
     <!-- For example: <RuntimeIdentifiers>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers> -->
 
     <OutputType>Exe</OutputType>
-    <RootNamespace>FAST.POC.Client.MAUI</RootNamespace>
+    <RootNamespace>FAST.POC.Blazor.MAUI</RootNamespace>
     <UseMaui>true</UseMaui>
     <SingleProject>true</SingleProject>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -24,10 +24,10 @@
     <Nullable>enable</Nullable>
 
     <!-- Display name -->
-    <ApplicationTitle>FAST.POC.Client.MAUI</ApplicationTitle>
+    <ApplicationTitle>FAST.POC.Blazor.MAUI</ApplicationTitle>
 
     <!-- App Identifier -->
-    <ApplicationId>com.companyname.fast.poc.client.maui</ApplicationId>
+    <ApplicationId>com.companyname.FAST.POC.Blazor.MAUI</ApplicationId>
 
     <!-- Versions -->
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
@@ -75,10 +75,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\FAST.POC.Services.MAUI\FAST.POC.Services.MAUI.csproj" />
     <ProjectReference Include="..\..\src\FAST.POC.Views\FAST.POC.Views.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Components\" />
   </ItemGroup>
 
 </Project>

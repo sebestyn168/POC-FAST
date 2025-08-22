@@ -1,9 +1,8 @@
 using Microsoft.Extensions.Logging;
 using Microsoft.FluentUI.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components.Components.Tooltip;
-using Microsoft.Extensions.DependencyInjection;
 
-namespace FAST.POC.Client.MAUI;
+namespace FAST.POC.Blazor.MAUI;
 
 public static class MauiProgram
 {

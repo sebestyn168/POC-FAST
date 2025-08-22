@@ -1,4 +1,4 @@
-﻿namespace FAST.POC.Client.MAUI
+﻿namespace FAST.POC.Blazor.MAUI
 {
     public partial class App : Application
     {
@@ -9,7 +9,7 @@
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new MainPage()) { Title = "FAST.POC.Client.MAUI" };
+            return new Window(new MainPage()) { Title = "FAST.POC.Blazor.MAUI" };
         }
     }
 }

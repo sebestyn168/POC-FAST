@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Runtime;
 
-namespace FAST.POC.Client.MAUI
+namespace FAST.POC.Blazor.MAUI
 {
     [Application]
     public class MainApplication : MauiApplication

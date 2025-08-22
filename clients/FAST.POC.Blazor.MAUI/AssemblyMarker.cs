@@ -1,9 +1,9 @@
 ﻿using System.Reflection;
 
-namespace FAST.POC.Client.MAUI;
+namespace FAST.POC.Blazor.MAUI;
 
 public static class AssemblyMarker
 {
-    public static Assembly Assembly { get; private set; } = typeof(FAST.POC.Client.MAUI.AssemblyMarker).Assembly;
+    public static Assembly Assembly { get; private set; } = typeof(FAST.POC.Blazor.MAUI.AssemblyMarker).Assembly;
 
 }

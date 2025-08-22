@@ -1,4 +1,4 @@
-﻿namespace FAST.POC.Client.MAUI
+﻿namespace FAST.POC.Blazor.MAUI
 {
     public partial class MainPage : ContentPage
     {

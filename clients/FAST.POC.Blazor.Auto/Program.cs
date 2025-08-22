@@ -1,4 +1,4 @@
-using FAST.POC.Blazor.Auto.Components;
+using FAST.POC.Blazor.Auto;
 using Microsoft.FluentUI.AspNetCore.Components;
 using Microsoft.FluentUI.AspNetCore.Components.Components.Tooltip;
 
