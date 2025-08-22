@@ -15,6 +15,7 @@
     <ProjectReference Include="..\FAST.POC.Client.MAUI\FAST.POC.Client.MAUI.csproj" />
     <ProjectReference Include="..\FAST.POC.Client.Server\FAST.POC.Client.Server.csproj" />
     <ProjectReference Include="..\FAST.POC.Client.WASM\FAST.POC.Client.WASM.csproj" />
+    <ProjectReference Include="..\FAST.POC.WASM\FAST.POC.WASM\FAST.POC.WASM.csproj" />
   </ItemGroup>
 
 </Project>
