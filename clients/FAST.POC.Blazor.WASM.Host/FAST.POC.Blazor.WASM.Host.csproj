@@ -2,9 +2,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\aspire\FAST.POC.Aspire.ServiceDefaults\FAST.POC.Aspire.ServiceDefaults.csproj" />
-    <ProjectReference Include="..\..\FAST.POC.Services.Web\FAST.POC.Services.Web.csproj" />
-    <ProjectReference Include="..\..\FAST.POC.SliceTest\FAST.POC.SliceTest.csproj" />
-    <ProjectReference Include="..\..\FAST.POC.Views\FAST.POC.Views.csproj" />
+    <ProjectReference Include="..\..\src\FAST.POC.Services.Web\FAST.POC.Services.Web.csproj" />
+    <ProjectReference Include="..\..\src\FAST.POC.SliceTest\FAST.POC.SliceTest.csproj" />
+    <ProjectReference Include="..\..\src\FAST.POC.Views\FAST.POC.Views.csproj" />
     <ProjectReference Include="..\FAST.POC.Blazor.WASM.Client\FAST.POC.Blazor.WASM.Client.csproj" />
   </ItemGroup>
 

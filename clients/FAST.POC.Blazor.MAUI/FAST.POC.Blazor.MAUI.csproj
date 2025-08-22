@@ -73,8 +73,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\FAST.POC.Services.MAUI\FAST.POC.Services.MAUI.csproj" />
-    <ProjectReference Include="..\..\FAST.POC.Views\FAST.POC.Views.csproj" />
+    <ProjectReference Include="..\..\src\FAST.POC.Services.MAUI\FAST.POC.Services.MAUI.csproj" />
+    <ProjectReference Include="..\..\src\FAST.POC.Views\FAST.POC.Views.csproj" />
   </ItemGroup>
 
   <ItemGroup>
