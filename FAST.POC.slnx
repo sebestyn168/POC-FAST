@@ -1,14 +1,12 @@
 <Solution>
   <Folder Name="/Clients/">
-    <Project Path="FAST.POC.Auto/FAST.POC.Auto/FAST.POC.Auto.csproj" />
-    <Project Path="FAST.POC.Auto/FAST.POC.Auto.Client/FAST.POC.Auto.Client.csproj" />
-    <Project Path="FAST.POC.Client.MAUI/FAST.POC.Client.MAUI.csproj">
-      <Deploy Solution="Debug|*" />
-    </Project>
-    <Project Path="FAST.POC.Client.Server/FAST.POC.Client.Server.csproj" />
-    <Project Path="FAST.POC.Client.WASM/FAST.POC.Client.WASM.csproj" />
-    <Project Path="FAST.POC.WASM/FAST.POC.WASM/FAST.POC.WASM.csproj" />
-    <Project Path="FAST.POC.WASM/FAST.POC.WASM.Client/FAST.POC.WASM.Client.csproj" />
+    <Project Path="clients/FAST.POC.Blazor.Auto.Client/FAST.POC.Blazor.Auto.Client.csproj" />
+    <Project Path="clients/FAST.POC.Blazor.Auto/FAST.POC.Blazor.Auto.csproj" />
+    <Project Path="clients/FAST.POC.Blazor.MAUI/FAST.POC.Blazor.MAUI.csproj" />
+    <Project Path="clients/FAST.POC.Blazor.Server/FAST.POC.Blazor.Server.csproj" />
+    <Project Path="clients/FAST.POC.Blazor.WASM.Client/FAST.POC.Blazor.WASM.Client.csproj" />
+    <Project Path="clients/FAST.POC.Blazor.WASM.Host/FAST.POC.Blazor.WASM.Host.csproj" />
+    <Project Path="clients/FAST.POC.Blazor.WASM.Standalone/FAST.POC.Blazor.WASM.Standalone.csproj" />
   </Folder>
   <Folder Name="/Sclices/">
     <Project Path="FAST.POC.SliceTest/FAST.POC.SliceTest.csproj" />

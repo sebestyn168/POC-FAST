@@ -2,16 +2,16 @@ using Projects;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
-builder.AddProject<FAST_POC_Client_MAUI>("aa-fast-poc-client-maui")
+builder.AddProject<FAST_POC_Blazor_MAUI>("aa-fblazor-maui")
     .WithExplicitStart()
     ;
 
-builder.AddProject<FAST_POC_Auto>("ab-fast-poc-auto");
+builder.AddProject<FAST_POC_Blazor_Auto>("ab-blazor-auto");
 
-builder.AddProject<FAST_POC_Client_Server>("ac-fast-poc-client-server");
+builder.AddProject<FAST_POC_Blazor_Server>("ac-blazor-server");
 
-builder.AddProject<FAST_POC_Client_WASM>("ad-fast-poc-client-wasm");
+builder.AddProject<FAST_POC_Blazor_WASM_Standalone>("ad-blazor-wasm-standalone");
 
-builder.AddProject<FAST_POC_WASM>("fast-poc-wasm");
+builder.AddProject<FAST_POC_Blazor_WASM_Host>("ae-blazor-wasm-host");
 
 builder.Build().Run();

@@ -11,11 +11,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\FAST.POC.Auto\FAST.POC.Auto\FAST.POC.Auto.csproj" />
-    <ProjectReference Include="..\FAST.POC.Client.MAUI\FAST.POC.Client.MAUI.csproj" />
-    <ProjectReference Include="..\FAST.POC.Client.Server\FAST.POC.Client.Server.csproj" />
-    <ProjectReference Include="..\FAST.POC.Client.WASM\FAST.POC.Client.WASM.csproj" />
-    <ProjectReference Include="..\FAST.POC.WASM\FAST.POC.WASM\FAST.POC.WASM.csproj" />
+    <ProjectReference Include="..\clients\FAST.POC.Blazor.Auto\FAST.POC.Blazor.Auto.csproj" />
+    <ProjectReference Include="..\clients\FAST.POC.Blazor.MAUI\FAST.POC.Blazor.MAUI.csproj" />
+    <ProjectReference Include="..\clients\FAST.POC.Blazor.Server\FAST.POC.Blazor.Server.csproj" />
+    <ProjectReference Include="..\clients\FAST.POC.Blazor.WASM.Host\FAST.POC.Blazor.WASM.Host.csproj" />
+    <ProjectReference Include="..\clients\FAST.POC.Blazor.WASM.Standalone\FAST.POC.Blazor.WASM.Standalone.csproj" />
   </ItemGroup>
 
 </Project>
