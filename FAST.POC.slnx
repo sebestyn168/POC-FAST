@@ -24,7 +24,9 @@
     <File Path=".gitignore" />
     <File Path="Directory.Build.props" />
     <File Path="Directory.Packages.props" />
+    <File Path="EF Migrations.md" />
   </Folder>
+  <Project Path="FAST.POC.DAL/FAST.POC.DAL.csproj" Id="d4cea606-23b9-47f5-b53c-144e3169d23c" />
   <Project Path="src/FAST.POC.Core.Views/FAST.POC.Core.Views.csproj" />
   <Project Path="src/FAST.POC.Models/FAST.POC.Models.csproj" />
   <Project Path="src/FAST.POC.Views/FAST.POC.Views.csproj" />
