@@ -1,6 +1,6 @@
 ﻿namespace FAST.POC.SliceTest.Models;
 
-public class Foo1 : FooBase
+public class Foo : FooBar
 {
     public string Label { get; set; } = "";
 
