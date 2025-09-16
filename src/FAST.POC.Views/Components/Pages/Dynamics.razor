@@ -9,8 +9,8 @@
 
 <FluentStack Orientation="Orientation.Vertical" VerticalGap="4">
     <FluentStack Class="mb-2">
-        <FluentButton Appearance="Appearance.Accent" OnClick="AddFoo1">Ajouter Foo1</FluentButton>
-        <FluentButton Appearance="Appearance.Accent" OnClick="AddFoo2">Ajouter Foo2</FluentButton>
+        <FluentButton Appearance="Appearance.Accent" OnClick="AddFoo">Ajouter Foo</FluentButton>
+        <FluentButton Appearance="Appearance.Accent" OnClick="AddBar">Ajouter Bar</FluentButton>
     </FluentStack>
 
     @foreach (var model in Models)
@@ -31,12 +31,12 @@
 </FluentStack>
 
 @code {
-    private List<FooBase> Models = [];
+    private List<FooBar> Models = [];
 
-    private void AddFoo1(MouseEventArgs args)
+    private void AddFoo(MouseEventArgs args)
     {
         var id = Guid.CreateVersion7();
-        var foo = new Foo1
+        var foo = new Foo
         {
             Id = id,
             Label = id.ToString(),
@@ -46,10 +46,10 @@
         Models.Add(foo);
     }
 
-    private void AddFoo2(MouseEventArgs args)
+    private void AddBar(MouseEventArgs args)
     {
         var id = Guid.CreateVersion7();
-        var foo = new Foo2
+        var bar = new Bar
         {
             Id = id,
             Name = id.ToString(),
@@ -58,6 +58,6 @@
             EndDate = DateTime.Now.AddDays(Random.Shared.Next(5, 10)),
         };
 
-        Models.Add(foo);
+        Models.Add(bar);
     }
 }
